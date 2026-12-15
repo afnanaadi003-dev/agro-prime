@@ -1,1 +1,2389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroPrime Global — Worldwide Smart Agricultural Equipment & Labor-Saving Farm Tech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            amz: {
+              navy: '#131921',
+              slate: '#232F3E',
+              lightslate: '#37475A',
+              amber: '#FF9900',
+              amberHover: '#F3A847',
+              yellow: '#FFD814',
+              yellowHover: '#F7CA00',
+              orange: '#FFA41C',
+              orangeHover: '#FA8900',
+              teal: '#007185',
+              tealHover: '#C7511F',
+              emerald: '#067D62',
+              canvas: '#EAEDED',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #EAEDED;
+      color: #0F1111;
+      font-family: 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EAEDED; }
+    ::-webkit-scrollbar-thumb { background: #B0B7BC; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #889299; }
 
+    .amz-btn-yellow {
+      background: #FFD814;
+      border: 1px solid #FCD200;
+      color: #0F1111;
+    }
+    .amz-btn-yellow:hover {
+      background: #F7CA00;
+      border-color: #F2C200;
+    }
+    .amz-btn-orange {
+      background: #FFA41C;
+      border: 1px solid #FF8F00;
+      color: #0F1111;
+    }
+    .amz-btn-orange:hover {
+      background: #FA8900;
+      border-color: #E47911;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. TOP AMAZON-STYLE GLOBAL UTILITY HEADER                             -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 shadow-md">
+    <!-- Primary Dark Navy Bar -->
+    <div class="bg-amz-navy text-white px-2 sm:px-4 py-2 flex items-center gap-2 sm:gap-3">
+      <!-- Hamburger Mobile / All Trigger -->
+      <button onclick="toggleSidebarDrawer(true)" class="lg:hidden p-2 rounded border border-transparent hover:border-white text-white" aria-label="Open menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <!-- Brand Logo -->
+      <a href="#" onclick="resetToHome(event)" class="flex items-center gap-1.5 px-2 py-1 rounded border border-transparent hover:border-white shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-amz-amber text-amz-navy flex items-center justify-center font-extrabold text-lg shadow-xs">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="leading-none">
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">Agro<span class="text-amz-amber">Prime</span></span>
+          <span class="block text-[10px] text-gray-300 tracking-wider font-medium">.global</span>
+        </div>
+      </a>
+
+      <!-- Deliver To Country Selector -->
+      <button onclick="openCountryModal()" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded border border-transparent hover:border-white text-left shrink-0">
+        <svg class="w-4 h-4 text-gray-300 mt-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <div class="leading-tight">
+          <span class="text-[11px] text-gray-300 block">Deliver to</span>
+          <span id="headerCountryName" class="text-xs font-bold text-white flex items-center gap-1">United States</span>
+        </div>
+      </button>
+
+      <!-- Full-Width Amazon Search Bar with Category Dropdown & Live Autocomplete -->
+      <div class="flex-1 relative max-w-4xl mx-1">
+        <div class="flex w-full h-10 rounded-md overflow-hidden focus-within:ring-3 focus-within:ring-amz-amber bg-white">
+          <select id="searchDeptSelect" onchange="handleDeptDropdownChange(this.value)" class="hidden sm:block bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-2.5 border-r border-gray-300 outline-none cursor-pointer max-w-[165px] truncate">
+            <option value="All">All Departments</option>
+            <option value="Smart Drones & Robotics">Smart Drones & Robotics</option>
+            <option value="Solar Irrigation">Solar Irrigation</option>
+            <option value="Soil & Crop Sensors">Soil & Crop Sensors</option>
+            <option value="Ergonomic Hand Tools">Ergonomic Hand Tools</option>
+            <option value="Mini Tractors & Tillers">Mini Tractors & Tillers</option>
+            <option value="Automated Harvesting">Automated Harvesting</option>
+            <option value="Greenhouse & Hydroponics">Greenhouse & Hydroponics</option>
+            <option value="Livestock & Dairy Tech">Livestock & Dairy Tech</option>
+            <option value="Post-Harvest & Milling">Post-Harvest & Milling</option>
+          </select>
+          <input
+            id="mainSearchInput"
+            type="text"
+            placeholder="Search 1,000+ modern farm machines, LiDAR weeders, solar pumps, drones..."
+            oninput="handleLiveSearch(this.value)"
+            onfocus="handleLiveSearch(this.value)"
+            onkeydown="if(event.key==='Enter'){hideAutocomplete(); scrollToCatalog();}"
+            class="flex-1 px-3 text-sm text-gray-900 placeholder-gray-500 outline-none"
+          />
+          <button onclick="hideAutocomplete(); scrollToCatalog();" class="bg-amz-amber hover:bg-amz-amberHover text-amz-navy px-4 flex items-center justify-center transition-colors" aria-label="Search">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+          </button>
+        </div>
+
+        <!-- Instant Live Autocomplete Dropdown -->
+        <div id="searchAutocomplete" class="hidden absolute left-0 right-0 top-11 bg-white border border-gray-300 rounded-md shadow-2xl z-50 overflow-hidden text-gray-900">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Global Multi-Currency Switcher -->
+      <div class="hidden sm:flex items-center px-2 py-1 rounded border border-transparent hover:border-white shrink-0">
+        <div class="leading-tight">
+          <span class="text-[10px] text-gray-300 block">Currency</span>
+          <select id="currencySelector" onchange="changeCurrency(this.value)" class="bg-transparent text-white font-bold text-xs outline-none cursor-pointer">
+            <option value="USD" class="text-gray-900">🇺🇸 USD ($)</option>
+            <option value="EUR" class="text-gray-900">🇪🇺 EUR (€)</option>
+            <option value="GBP" class="text-gray-900">🇬🇧 GBP (£)</option>
+            <option value="BDT" class="text-gray-900">🇧🇩 BDT (৳)</option>
+            <option value="INR" class="text-gray-900">🇮🇳 INR (₹)</option>
+            <option value="AUD" class="text-gray-900">🇦🇺 AUD (A$)</option>
+            <option value="CAD" class="text-gray-900">🇨🇦 CAD (C$)</option>
+            <option value="JPY" class="text-gray-900">🇯🇵 JPY (¥)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Account & Orders Trigger -->
+      <button onclick="openOrdersModal()" class="hidden xl:flex flex-col text-left px-2.5 py-1 rounded border border-transparent hover:border-white leading-tight shrink-0">
+        <span class="text-[11px] text-gray-200">Hello, Farmer</span>
+        <span class="text-xs font-bold text-white">Account & Orders</span>
+      </button>
+
+      <!-- Saved / Orders Quick Button on Tablet -->
+      <button onclick="openOrdersModal()" class="xl:hidden flex flex-col text-left px-2 py-1 rounded border border-transparent hover:border-white leading-tight shrink-0">
+        <span class="text-[10px] text-gray-300">Returns</span>
+        <span class="text-xs font-bold text-white">& Orders</span>
+      </button>
+
+      <!-- Live Cart Button -->
+      <button onclick="toggleCartDrawer(true)" class="flex items-end gap-1 px-2.5 py-1 rounded border border-transparent hover:border-white relative shrink-0">
+        <div class="relative">
+          <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="navCartCount" class="absolute -top-1 left-3.5 bg-amz-amber text-amz-navy font-extrabold text-xs px-1.5 rounded-full min-w-[20px] text-center">0</span>
+        </div>
+        <span class="hidden sm:inline font-bold text-xs mb-1">Cart</span>
+      </button>
+    </div>
+
+    <!-- Secondary Slate Sub-Navigation Bar -->
+    <nav class="bg-amz-slate text-white text-xs sm:text-[13px] px-2 sm:px-4 py-1.5 flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="toggleSidebarDrawer(true)" class="flex items-center gap-1.5 font-bold px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span>All (1,000 Gear)</span>
+      </button>
+      <button onclick="applyQuickPreset('deals')" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap">Today's Farm Deals</button>
+      <button onclick="applyQuickPreset('timesaver')" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap text-amber-300 font-medium">⚡ 80%+ Time-Saving Innovations</button>
+      <button onclick="applyQuickPreset('solar')" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap">☀️ Zero-Fuel Solar Tech</button>
+      <button onclick="applyQuickPreset('bestsellers')" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap">Best Sellers</button>
+      <button onclick="applyQuickPreset('ergonomic')" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap">Zero Back-Strain Tools</button>
+      <button onclick="applyQuickPreset('express')" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap">Global Express Freight</button>
+      <button onclick="openSellModal()" class="ml-auto px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap text-gray-200 hidden md:inline">Sell on AgroPrime</button>
+    </nav>
+
+    <!-- Mobile Deliver To & Currency Sub-strip -->
+    <div class="md:hidden bg-amz-lightslate text-white text-xs px-3 py-1.5 flex items-center justify-between">
+      <button onclick="openCountryModal()" class="flex items-center gap-1 truncate">
+        <svg class="w-3.5 h-3.5 text-gray-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+        <span>Deliver to <strong id="mobileCountryName">United States</strong></span>
+      </button>
+      <select onchange="changeCurrency(this.value)" id="mobileCurrencySelector" class="bg-amz-navy text-white text-xs rounded px-2 py-0.5 border border-gray-600 outline-none">
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="BDT">BDT (৳)</option>
+        <option value="INR">INR (₹)</option>
+        <option value="AUD">AUD (A$)</option>
+        <option value="CAD">CAD (C$)</option>
+        <option value="JPY">JPY (¥)</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN VIEWPORT: STOREFRONT OR PRODUCT DETAIL PAGE (SPA ROUTER)      -->
+  <!-- ===================================================================== -->
+  <div id="storefrontView" class="flex-1">
+    <!-- Amazon Hero Promotional Carousel + Overlapping Category Cards -->
+    <section id="heroSection" class="relative max-w-[1500px] mx-auto">
+      <div class="relative h-[280px] sm:h-[380px] lg:h-[430px] overflow-hidden bg-gradient-to-r from-[#0F2922] via-[#183D3D] to-[#131921] text-white">
+        <!-- Hero Slides Container -->
+        <div id="heroSlides" class="h-full w-full relative">
+          <!-- Slide 1 -->
+          <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-100 flex items-center px-6 sm:px-14 lg:px-20 pb-12 sm:pb-24">
+            <div class="max-w-2xl space-y-3 z-10">
+              <span class="inline-block bg-amz-amber text-amz-navy font-extrabold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded">Next-Gen Autonomous Farming</span>
+              <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                Cut Field Labor by 85% with AI Solar Weeders & Drones
+              </h1>
+              <p class="text-xs sm:text-base text-gray-200 max-w-xl">
+                Zero fuel, zero back-strain. Explore 1,000+ precision machines engineered to save hours every day—shipped worldwide with customs clearance.
+              </p>
+              <div class="pt-1 flex flex-wrap gap-2.5">
+                <button onclick="applyQuickPreset('timesaver')" class="amz-btn-yellow font-bold text-xs sm:text-sm px-5 py-2.5 rounded-md shadow">
+                  Shop 80%+ Time-Savers
+                </button>
+                <button onclick="scrollToCatalog()" class="bg-white/15 hover:bg-white/25 backdrop-blur-xs text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-md border border-white/30">
+                  Browse All 1,000 Products
+                </button>
+              </div>
+            </div>
+            <!-- Decorative Technical Drone/Rover Vector -->
+            <div class="hidden lg:flex ml-auto items-center justify-center opacity-90 pr-8">
+              <svg class="w-72 h-72 text-amber-400/90" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="70" y="75" width="60" height="36" rx="8" fill="#131921" stroke="#FF9900" stroke-width="3"/>
+                <circle cx="100" cy="93" r="10" stroke="#34D399" stroke-width="2.5"/>
+                <path d="M70 82L30 55M130 82L170 55M70 104L30 130M130 104L170 130" stroke="#9CA3AF" stroke-width="4"/>
+                <ellipse cx="30" cy="55" rx="22" ry="5" stroke="#FF9900" stroke-width="2.5"/>
+                <ellipse cx="170" cy="55" rx="22" ry="5" stroke="#FF9900" stroke-width="2.5"/>
+                <ellipse cx="30" cy="130" rx="22" ry="5" stroke="#FF9900" stroke-width="2.5"/>
+                <ellipse cx="170" cy="130" rx="22" ry="5" stroke="#FF9900" stroke-width="2.5"/>
+                <path d="M80 111v25h40v-25" stroke="#34D399" stroke-width="2.5"/>
+                <path d="M60 155c15-10 65-10 80 0" stroke="#34D399" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none flex items-center px-6 sm:px-14 lg:px-20 pb-12 sm:pb-24 bg-gradient-to-r from-[#1A2639] via-[#223843] to-[#131921]">
+            <div class="max-w-2xl space-y-3 z-10">
+              <span class="inline-block bg-emerald-400 text-amz-navy font-extrabold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded">Zero-Fuel Off-Grid Power</span>
+              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                Smart Solar Drip Irrigation & LoRaWAN Soil Sensors
+              </h2>
+              <p class="text-xs sm:text-base text-gray-200 max-w-xl">
+                Automate watering schedules from your phone. Save up to 65% water and eliminate manual pump monitoring across any terrain.
+              </p>
+              <div class="pt-1">
+                <button onclick="applyQuickPreset('solar')" class="amz-btn-yellow font-bold text-xs sm:text-sm px-5 py-2.5 rounded-md shadow">
+                  Explore Solar & IoT Gear
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="hero-slide absolute inset-0 transition-opacity duration-500 opacity-0 pointer-events-none flex items-center px-6 sm:px-14 lg:px-20 pb-12 sm:pb-24 bg-gradient-to-r from-[#2C1E16] via-[#3D2B1F] to-[#131921]">
+            <div class="max-w-2xl space-y-3 z-10">
+              <span class="inline-block bg-amz-orange text-amz-navy font-extrabold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded">Ergonomic & 48V Brushless</span>
+              <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                Lightweight Carbon-Fiber Tools & Cordless Mini Tillers
+              </h2>
+              <p class="text-xs sm:text-base text-gray-200 max-w-xl">
+                Designed to protect farmers' backs and wrists while completing a full day's tilling, pruning, and harvesting in under 2 hours.
+              </p>
+              <div class="pt-1">
+                <button onclick="applyQuickPreset('ergonomic')" class="amz-btn-yellow font-bold text-xs sm:text-sm px-5 py-2.5 rounded-md shadow">
+                  Shop Low-Effort Tools
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Left/Right Arrows -->
+        <button onclick="prevHeroSlide()" class="absolute left-2 top-1/3 -translate-y-1/2 p-2 sm:p-3 rounded hover:border hover:border-white text-white/80 hover:text-white z-20" aria-label="Previous slide">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button onclick="nextHeroSlide()" class="absolute right-2 top-1/3 -translate-y-1/2 p-2 sm:p-3 rounded hover:border hover:border-white text-white/80 hover:text-white z-20" aria-label="Next slide">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <!-- Bottom Gradient Fade into Amazon Canvas -->
+        <div class="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-amz-canvas to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Overlapping Amazon-Style 4-Card Department Grid -->
+      <div class="relative z-20 -mt-12 sm:-mt-24 px-3 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1 -->
+        <div class="bg-white p-4 rounded-sm shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-gray-900 mb-2.5">Autonomous Drones & AI Weeders</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="selectCategoryAndScroll('Smart Drones & Robotics')" class="text-left group">
+                <div class="h-24 bg-slate-100 rounded flex items-center justify-center p-2 group-hover:bg-amber-50 transition-colors">
+                  <span class="text-3xl">🚁</span>
+                </div>
+                <span class="text-xs text-gray-700 group-hover:text-amz-teal block mt-1">Thermal Spray Drones</span>
+              </button>
+              <button onclick="selectCategoryAndScroll('Smart Drones & Robotics')" class="text-left group">
+                <div class="h-24 bg-slate-100 rounded flex items-center justify-center p-2 group-hover:bg-amber-50 transition-colors">
+                  <span class="text-3xl">🤖</span>
+                </div>
+                <span class="text-xs text-gray-700 group-hover:text-amz-teal block mt-1">LiDAR Laser Weeders</span>
+              </button>
+            </div>
+          </div>
+          <button onclick="selectCategoryAndScroll('Smart Drones & Robotics')" class="text-xs font-semibold text-amz-teal hover:text-amz-tealHover hover:underline text-left mt-3">
+            Explore 120+ Robotics →
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-4 rounded-sm shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-gray-900 mb-2.5">Solar Irrigation & Smart Sensors</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="selectCategoryAndScroll('Solar Irrigation')" class="text-left group">
+                <div class="h-24 bg-emerald-50/70 rounded flex items-center justify-center p-2 group-hover:bg-emerald-100/70 transition-colors">
+                  <span class="text-3xl">☀️</span>
+                </div>
+                <span class="text-xs text-gray-700 group-hover:text-amz-teal block mt-1">Solar Submersible Pumps</span>
+              </button>
+              <button onclick="selectCategoryAndScroll('Soil & Crop Sensors')" class="text-left group">
+                <div class="h-24 bg-emerald-50/70 rounded flex items-center justify-center p-2 group-hover:bg-emerald-100/70 transition-colors">
+                  <span class="text-3xl">📡</span>
+                </div>
+                <span class="text-xs text-gray-700 group-hover:text-amz-teal block mt-1">NPK & Moisture Probes</span>
+              </button>
+            </div>
+          </div>
+          <button onclick="selectCategoryAndScroll('Solar Irrigation')" class="text-xs font-semibold text-amz-teal hover:text-amz-tealHover hover:underline text-left mt-3">
+            Shop Zero-Fuel Water Tech →
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white p-4 rounded-sm shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-gray-900 mb-2.5">48V Tillers & Ergonomic Tools</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="selectCategoryAndScroll('Mini Tractors & Tillers')" class="text-left group">
+                <div class="h-24 bg-amber-50/70 rounded flex items-center justify-center p-2 group-hover:bg-amber-100/70 transition-colors">
+                  <span class="text-3xl">🚜</span>
+                </div>
+                <span class="text-xs text-gray-700 group-hover:text-amz-teal block mt-1">Brushless Mini Tillers</span>
+              </button>
+              <button onclick="selectCategoryAndScroll('Ergonomic Hand Tools')" class="text-left group">
+                <div class="h-24 bg-amber-50/70 rounded flex items-center justify-center p-2 group-hover:bg-amber-100/70 transition-colors">
+                  <span class="text-3xl">✂️</span>
+                </div>
+                <span class="text-xs text-gray-700 group-hover:text-amz-teal block mt-1">Electric Battery Pruners</span>
+              </button>
+            </div>
+          </div>
+          <button onclick="selectCategoryAndScroll('Ergonomic Hand Tools')" class="text-xs font-semibold text-amz-teal hover:text-amz-tealHover hover:underline text-left mt-3">
+            See Low-Effort Hand Gear →
+          </button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white p-4 rounded-sm shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg text-gray-900 mb-2.5">Harvesting & Post-Harvest Tech</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="selectCategoryAndScroll('Automated Harvesting')" class="text-left group">
+                <div class="h-24 bg-sky-50/70 rounded flex items-center justify-center p-2 group-hover:bg-sky-100/70 transition-colors">
+                  <span class="text-3xl">🌾</span>
+                </div>
+                <span class="text-xs text-gray-700 group-hover:text-amz-teal block mt-1">Handheld Grain Reapers</span>
+              </button>
+              <button onclick="selectCategoryAndScroll('Post-Harvest & Milling')" class="text-left group">
+                <div class="h-24 bg-sky-50/70 rounded flex items-center justify-center p-2 group-hover:bg-sky-100/70 transition-colors">
+                  <span class="text-3xl">⚙️</span>
+                </div>
+                <span class="text-xs text-gray-700 group-hover:text-amz-teal block mt-1">Solar Crop Dehydrators</span>
+              </button>
+            </div>
+          </div>
+          <button onclick="selectCategoryAndScroll('Post-Harvest & Milling')" class="text-xs font-semibold text-amz-teal hover:text-amz-tealHover hover:underline text-left mt-3">
+            Browse Post-Harvest Automation →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. AMAZON RESULTS & LEFT FILTER SIDEBAR + 1,000-PRODUCT GRID        -->
+    <!-- =================================================================== -->
+    <main id="catalogMain" class="max-w-[1500px] mx-auto px-3 sm:px-6 py-5">
+      <!-- Top Amazon Results Summary & Sort Ribbon -->
+      <div class="bg-white border border-gray-200 rounded-sm px-4 py-2.5 mb-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+        <div class="text-xs sm:text-sm text-gray-700">
+          <span id="resultsRangeText" class="font-bold text-gray-900">1-24 of 1,000 results</span>
+          <span>for</span>
+          <span id="activeFilterSummary" class="font-bold text-amz-tealHover">"All Modern Agricultural Equipment"</span>
+          <button id="clearFiltersBtn" onclick="resetAllFilters()" class="hidden ml-2 text-xs text-amz-teal hover:underline font-medium">Clear all filters</button>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Mobile Filter Drawer Button -->
+          <button onclick="toggleMobileFilters(true)" class="lg:hidden bg-gray-100 hover:bg-gray-200 border border-gray-300 text-gray-800 text-xs font-semibold px-3 py-1.5 rounded-md flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+            <span>Filters</span>
+          </button>
+
+          <!-- Items Per Page Selector -->
+          <div class="hidden sm:flex items-center gap-1.5 text-xs">
+            <label for="perPageSelect" class="text-gray-600">Show:</label>
+            <select id="perPageSelect" onchange="changePerPage(Number(this.value))" class="bg-gray-100 border border-gray-300 rounded px-2 py-1 text-gray-800 outline-none cursor-pointer">
+              <option value="24" selected>24 / page</option>
+              <option value="48">48 / page</option>
+              <option value="96">96 / page</option>
+            </select>
+          </div>
+
+          <!-- Amazon Sort Dropdown -->
+          <div class="flex items-center gap-1.5 text-xs">
+            <label for="sortSelect" class="text-gray-600 hidden sm:inline">Sort by:</label>
+            <select id="sortSelect" onchange="changeSort(this.value)" class="bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-md px-2.5 py-1.5 text-gray-800 font-medium outline-none cursor-pointer shadow-2xs">
+              <option value="featured">Featured Innovations</option>
+              <option value="timesaved-desc">Biggest Time Saver (%)</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Avg. Customer Review</option>
+              <option value="newest">Newest Arrivals (2026)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Layout: Left Sidebar Filters + Right Product Grid -->
+      <div class="flex gap-5 items-start">
+        <!-- Desktop Left Sidebar Filter Panel -->
+        <aside id="desktopFilterSidebar" class="hidden lg:block w-64 shrink-0 bg-white border border-gray-200 rounded-sm p-4 space-y-5 text-xs">
+          <!-- Filter content injected dynamically so Desktop & Mobile share exact state -->
+        </aside>
+
+        <!-- Product Results Column -->
+        <div class="flex-1 min-w-0">
+          <!-- Active Filter Chips Strip -->
+          <div id="activeChipsContainer" class="flex flex-wrap gap-2 mb-3 empty:hidden"></div>
+
+          <!-- Product Cards Grid -->
+          <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5">
+            <!-- Product cards rendered here -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="noResultsBox" class="hidden bg-white border border-gray-200 rounded-sm p-12 text-center my-4">
+            <p class="text-lg font-bold text-gray-900">No agricultural equipment matched your exact filters</p>
+            <p class="text-sm text-gray-600 mt-1 mb-4">Try broadening your price range, power source, or department filter across our 1,000-item catalog.</p>
+            <button onclick="resetAllFilters()" class="amz-btn-yellow font-bold text-xs px-5 py-2.5 rounded-md">Reset All Filters</button>
+          </div>
+
+          <!-- Amazon-Style Pagination Bar -->
+          <div id="paginationBar" class="bg-white border border-gray-200 rounded-sm px-4 py-3 mt-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs text-gray-600">
+              Page <strong id="currentPageLabel" class="text-gray-900">1</strong> of <strong id="totalPagesLabel" class="text-gray-900">42</strong>
+              <span class="ml-1 text-gray-400">(<span id="filteredTotalCount">1,000</span> total machines)</span>
+            </div>
+
+            <div id="paginationButtons" class="flex items-center gap-1 flex-wrap">
+              <!-- Page buttons injected dynamically -->
+            </div>
+
+            <div class="flex items-center gap-1.5 text-xs">
+              <label for="jumpPageInput" class="text-gray-600">Jump to page:</label>
+              <input id="jumpPageInput" type="number" min="1" max="42" placeholder="1-42" onkeydown="if(event.key==='Enter') jumpToPage()" class="w-16 border border-gray-300 rounded px-2 py-1 text-center outline-none focus:border-amz-amber" />
+              <button onclick="jumpToPage()" class="bg-gray-100 hover:bg-gray-200 border border-gray-300 px-2.5 py-1 rounded font-semibold">Go</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. AMAZON-STYLE PRODUCT DETAIL VIEW (FULL PAGE OVERLAY ROUTE)          -->
+  <!-- ===================================================================== -->
+  <div id="productDetailView" class="hidden flex-1 bg-white">
+    <div id="productDetailContainer" class="max-w-[1440px] mx-auto px-3 sm:px-6 py-4">
+      <!-- Populated dynamically when any of the 1,000 products is clicked -->
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. AMAZON FOOTER                                                      -->
+  <!-- ===================================================================== -->
+  <footer class="mt-10 text-white">
+    <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="w-full bg-amz-lightslate hover:bg-[#485769] text-white text-xs font-semibold py-3.5 transition-colors">
+      Back to top
+    </button>
+    <div class="bg-amz-slate py-10 px-4">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
+        <div>
+          <h4 class="font-bold text-sm mb-3">Get to Know AgroPrime</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><button onclick="applyQuickPreset('timesaver')" class="hover:underline">Labor-Saving Mission</button></li>
+            <li><button onclick="applyQuickPreset('solar')" class="hover:underline">Zero-Emission Farm Tech</button></li>
+            <li><button onclick="openSellModal()" class="hover:underline">Global AgTech Manufacturers</button></li>
+            <li><button onclick="openCountryModal()" class="hover:underline">Worldwide Air & Sea Freight</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm mb-3">Top Smart Departments</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><button onclick="selectCategoryAndScroll('Smart Drones & Robotics')" class="hover:underline">Autonomous Drones & Weeders</button></li>
+            <li><button onclick="selectCategoryAndScroll('Solar Irrigation')" class="hover:underline">Solar Drip & Pump Systems</button></li>
+            <li><button onclick="selectCategoryAndScroll('Mini Tractors & Tillers')" class="hover:underline">48V Cordless Mini Tillers</button></li>
+            <li><button onclick="selectCategoryAndScroll('Soil & Crop Sensors')" class="hover:underline">LoRaWAN NPK Soil Sensors</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm mb-3">Farmer Financing & Bulk</h4>
+          <ul class="space-y-2 text-gray-300">
+            <li><button onclick="applyQuickPreset('deals')" class="hover:underline">Cooperative Bulk Discounts</button></li>
+            <li><button onclick="openOrdersModal()" class="hover:underline">Track Equipment Shipments</button></li>
+            <li><button onclick="openCountryModal()" class="hover:underline">Import Duty & Customs Estimator</button></li>
+            <li><span class="text-gray-400">2-Year Global Motor Warranty</span></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm mb-3">Global Marketplace Settings</h4>
+          <p class="text-gray-300 mb-3">Serving 140+ farming regions with localized voltage (110V/220V) and multi-currency checkout.</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openCountryModal()" class="border border-gray-500 rounded px-3 py-1.5 text-xs hover:border-white">🌍 Change Country</button>
+            <button onclick="toggleCartDrawer(true)" class="border border-gray-500 rounded px-3 py-1.5 text-xs hover:border-white">🛒 View Farm Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-amz-navy py-5 px-4 text-center text-xs text-gray-400 border-t border-gray-800">
+      <p class="font-bold text-white text-sm mb-1">Agro<span class="text-amz-amber">Prime</span>.global</p>
+      <p>© 2026 AgroPrime Global Marketplace Inc. All 1,000+ modern agricultural machines engineered for low-effort, high-yield farming.</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 6. SLIDE-OVER SHOPPING CART DRAWER                                    -->
+  <!-- ===================================================================== -->
+  <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="bg-amz-navy text-white px-5 py-4 flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-base">AgroPrime Farm Equipment Cart</h2>
+        <p id="cartDrawerSub" class="text-xs text-gray-300">0 items selected</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-1.5 rounded hover:bg-white/10 text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Bulk Cooperative Savings Banner -->
+    <div id="bulkDiscountBanner" class="bg-emerald-50 border-b border-emerald-200 px-4 py-2 text-xs text-amz-emerald font-medium">
+      Add 3+ machines to unlock an automatic <strong>8% Cooperative Bulk Discount</strong>!
+    </div>
+
+    <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 space-y-3">
+      <!-- Cart items injected via JS -->
+    </div>
+
+    <div id="cartDrawerFooter" class="border-t border-gray-200 bg-gray-50 p-4 space-y-3">
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between text-gray-600">
+          <span>Equipment Subtotal:</span>
+          <span id="cartSubtotalVal" class="font-semibold text-gray-900">$0.00</span>
+        </div>
+        <div id="cartBulkRow" class="hidden flex justify-between text-amz-emerald font-semibold">
+          <span>Cooperative Bulk Discount (8%):</span>
+          <span id="cartBulkVal">-$0.00</span>
+        </div>
+        <div class="flex justify-between text-gray-600">
+          <span>Worldwide Freight to <span id="cartCountryLabel">United States</span>:</span>
+          <span id="cartShippingVal" class="font-semibold text-gray-900">$0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-gray-900 pt-2 border-t border-gray-200">
+          <span>Order Total:</span>
+          <span id="cartTotalVal" class="text-[#B12704]">$0.00</span>
+        </div>
+      </div>
+
+      <button onclick="openCheckoutModal()" class="w-full amz-btn-yellow font-bold text-sm py-2.5 rounded-full shadow-xs">
+        Proceed to Global Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 7. LEFT DEPARTMENT & MOBILE FILTER DRAWERS                            -->
+  <!-- ===================================================================== -->
+  <div id="drawerBackdrop" onclick="closeAllDrawers()" class="fixed inset-0 bg-black/50 z-50 hidden"></div>
+
+  <!-- Amazon "All" Department Sidebar Drawer -->
+  <aside id="allDeptDrawer" class="fixed top-0 left-0 h-full w-80 bg-white z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="bg-amz-slate text-white px-5 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-bold text-base">
+        <span>👤 Hello, Global Farmer</span>
+      </div>
+      <button onclick="toggleSidebarDrawer(false)" class="text-white p-1">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto divide-y divide-gray-200 text-sm">
+      <div class="p-4">
+        <h3 class="font-bold text-gray-900 mb-2">Shop by Modern Department</h3>
+        <ul id="drawerDeptList" class="space-y-2 text-gray-700">
+          <!-- Populated dynamically -->
+        </ul>
+      </div>
+      <div class="p-4">
+        <h3 class="font-bold text-gray-900 mb-2">Labor-Saving Programs</h3>
+        <ul class="space-y-2.5 text-gray-700">
+          <li><button onclick="applyQuickPreset('timesaver'); toggleSidebarDrawer(false);" class="hover:text-amz-teal">⚡ 80%+ Time-Saving Machines</button></li>
+          <li><button onclick="applyQuickPreset('solar'); toggleSidebarDrawer(false);" class="hover:text-amz-teal">☀️ Zero-Fuel Solar Equipment</button></li>
+          <li><button onclick="applyQuickPreset('ergonomic'); toggleSidebarDrawer(false);" class="hover:text-amz-teal">🦾 Zero Back-Strain Ergonomic Tools</button></li>
+          <li><button onclick="applyQuickPreset('deals'); toggleSidebarDrawer(false);" class="hover:text-amz-teal">🏷️ Today's Farm Machinery Deals</button></li>
+        </ul>
+      </div>
+      <div class="p-4">
+        <h3 class="font-bold text-gray-900 mb-2">Help & Settings</h3>
+        <ul class="space-y-2.5 text-gray-700">
+          <li><button onclick="toggleSidebarDrawer(false); openOrdersModal();" class="hover:text-amz-teal">Your Orders & Tracking</button></li>
+          <li><button onclick="toggleSidebarDrawer(false); openCountryModal();" class="hover:text-amz-teal">🌍 Country / Shipping Region</button></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Filter Drawer -->
+  <aside id="mobileFilterDrawer" class="fixed top-0 left-0 h-full w-80 bg-white z-50 transform -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl lg:hidden">
+    <div class="bg-amz-navy text-white px-4 py-3 flex items-center justify-between">
+      <span class="font-bold text-sm">Filter 1,000+ Equipment</span>
+      <button onclick="toggleMobileFilters(false)" class="text-white text-sm font-bold px-2 py-1 bg-white/10 rounded">Done</button>
+    </div>
+    <div id="mobileFilterContent" class="flex-1 overflow-y-auto p-4 space-y-5 text-xs">
+      <!-- Cloned from desktopFilterSidebar -->
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 8. MODALS: COUNTRY SELECTOR, CHECKOUT, ORDERS & SELL ON AGROPRIME     -->
+  <!-- ===================================================================== -->
+  <!-- Deliver To Country Modal (25+ Countries) -->
+  <div id="countryModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-gray-100 px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
+        <h3 class="font-bold text-sm text-gray-900">Choose your worldwide farm delivery location</h3>
+        <button onclick="closeModal('countryModal')" class="text-gray-500 hover:text-gray-900 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <p class="text-gray-600">Delivery options, voltage plugs (110V/230V), and international air/sea freight rates update automatically for your country.</p>
+        <div>
+          <label class="block font-bold text-gray-800 mb-1">Select Country / Region (28 Supported Destinations)</label>
+          <select id="countryModalSelect" class="w-full border border-gray-300 rounded-md px-3 py-2.5 text-sm bg-gray-50 outline-none focus:border-amz-amber">
+            <!-- Populated with 28 countries -->
+          </select>
+        </div>
+        <button onclick="confirmCountrySelection()" class="w-full amz-btn-yellow font-bold text-sm py-2 rounded-md">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Worldwide Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-lg max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-amz-navy text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-base">Agro<span class="text-amz-amber">Prime</span></span>
+          <span class="text-gray-400">|</span>
+          <span class="text-sm font-semibold">Global Express Checkout</span>
+        </div>
+        <button onclick="closeModal('checkoutModal')" class="text-gray-300 hover:text-white font-bold">✕</button>
+      </div>
+
+      <div id="checkoutModalBody" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm">
+        <form onsubmit="completeGlobalOrder(event)" class="space-y-4">
+          <div class="bg-amber-50 border border-amber-200 rounded p-3 text-xs text-gray-800 flex items-center justify-between">
+            <span>🌍 International Customs & Phytosanitary Export Documentation Included</span>
+            <strong id="checkoutCurrencyBadge" class="text-amz-navy">USD</strong>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Farmer / Cooperative Name</label>
+              <input required id="chkName" type="text" placeholder="e.g. Green Valley Growers" class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-amz-amber" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Email for Airway Bill & Manual</label>
+              <input required id="chkEmail" type="email" placeholder="farmer@domain.com" class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-amz-amber" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Destination Country</label>
+              <input readonly id="chkCountryDisplay" type="text" class="w-full bg-gray-100 border border-gray-300 rounded px-3 py-2 text-sm text-gray-700" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">District / State / Postal Code</label>
+              <input required id="chkCity" type="text" placeholder="e.g. Iowa, 50010 / Khulna, 9000" class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-amz-amber" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Farm / Warehouse Street Address</label>
+            <input required id="chkAddress" type="text" placeholder="Plot 42, North Agricultural Zone" class="w-full border border-gray-300 rounded px-3 py-2 text-sm outline-none focus:border-amz-amber" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Payment Method</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <label class="border border-gray-300 rounded p-2.5 flex items-center gap-2 cursor-pointer bg-gray-50">
+                <input type="radio" name="payMethod" value="International Card" checked />
+                <span class="font-semibold">💳 Visa / Mastercard</span>
+              </label>
+              <label class="border border-gray-300 rounded p-2.5 flex items-center gap-2 cursor-pointer bg-gray-50">
+                <input type="radio" name="payMethod" value="Agri-Credit / PayPal" />
+                <span class="font-semibold">🏦 PayPal / Wire</span>
+              </label>
+              <label class="border border-gray-300 rounded p-2.5 flex items-center gap-2 cursor-pointer bg-gray-50">
+                <input type="radio" name="payMethod" value="Letter of Credit" />
+                <span class="font-semibold">📄 Farm Co-op LC</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-gray-100 border border-gray-200 rounded p-3.5 space-y-1.5 text-xs">
+            <div class="flex justify-between"><span>Items in Shipment:</span><strong id="chkItemCount">0</strong></div>
+            <div class="flex justify-between"><span>Estimated Customs & Duties:</span><span class="text-amz-emerald font-semibold">Pre-cleared ($0 due on delivery)</span></div>
+            <div class="flex justify-between text-base font-bold text-gray-900 pt-1.5 border-t border-gray-300">
+              <span>Total Charge:</span>
+              <span id="chkFinalTotal" class="text-[#B12704]">$0.00</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full amz-btn-orange font-bold text-sm py-3 rounded-full shadow">
+            Place Worldwide Equipment Order
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders & Shipment Tracking Modal -->
+  <div id="ordersModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-amz-slate text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-sm">Your AgroPrime Global Equipment Orders</h3>
+        <button onclick="closeModal('ordersModal')" class="text-gray-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div id="ordersListBody" class="p-5 overflow-y-auto space-y-3 text-xs">
+        <!-- Populated from localStorage -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Sell on AgroPrime Modal -->
+  <div id="sellModal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-amz-navy text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-bold text-sm">Become a Global AgTech Vendor</h3>
+        <button onclick="closeModal('sellModal')" class="text-gray-300 hover:text-white font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-gray-700">
+        <p class="font-semibold text-sm text-gray-900">Reach millions of modern farms across 140+ countries.</p>
+        <p>AgroPrime Global handles international freight consolidation, customs clearance, multi-currency payouts, and localized farmer support for certified labor-saving machinery brands.</p>
+        <div class="bg-gray-50 border border-gray-200 rounded p-3 space-y-1">
+          <p>✓ 0% listing fee for solar & zero-emission farm tools</p>
+          <p>✓ Dedicated fulfillment hubs in US, EU, Asia & Middle East</p>
+        </div>
+        <button onclick="closeModal('sellModal'); showToast('Vendor onboarding packet sent to your session!');" class="w-full amz-btn-yellow font-bold py-2.5 rounded-md">Request Vendor Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toastBar" class="fixed bottom-5 right-5 z-50 bg-amz-navy text-white text-xs font-semibold px-4 py-3 rounded-md shadow-xl border border-gray-700 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-amz-amber"></span>
+    <span id="toastMessage">Added to Cart</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. GLOBAL CURRENCIES & 28 SUPPORTED COUNTRIES
+    // =========================================================================
+    const CURRENCIES = {
+      USD: { symbol: '$', rate: 1.00, decimals: 2 },
+      EUR: { symbol: '€', rate: 0.92, decimals: 2 },
+      GBP: { symbol: '£', rate: 0.79, decimals: 2 },
+      BDT: { symbol: '৳', rate: 119.5, decimals: 0 },
+      INR: { symbol: '₹', rate: 84.0, decimals: 0 },
+      AUD: { symbol: 'A$', rate: 1.54, decimals: 2 },
+      CAD: { symbol: 'C$', rate: 1.39, decimals: 2 },
+      JPY: { symbol: '¥', rate: 153.0, decimals: 0 }
+    };
+
+    const COUNTRIES = [
+      { name: 'United States', shippingBase: 19, transit: '3–5 Business Days', plug: '110V Type-A/B' },
+      { name: 'United Kingdom', shippingBase: 22, transit: '4–6 Business Days', plug: '230V Type-G' },
+      { name: 'Germany', shippingBase: 21, transit: '4–6 Business Days', plug: '230V Type-F' },
+      { name: 'France', shippingBase: 21, transit: '4–6 Business Days', plug: '230V Type-E' },
+      { name: 'Netherlands', shippingBase: 20, transit: '4–6 Business Days', plug: '230V Type-F' },
+      { name: 'Canada', shippingBase: 20, transit: '3–5 Business Days', plug: '110V Type-A/B' },
+      { name: 'Australia', shippingBase: 28, transit: '5–7 Business Days', plug: '230V Type-I' },
+      { name: 'Japan', shippingBase: 24, transit: '4–6 Business Days', plug: '100V Type-A' },
+      { name: 'Bangladesh', shippingBase: 15, transit: '3–5 Business Days', plug: '220V Type-C/G' },
+      { name: 'India', shippingBase: 16, transit: '3–5 Business Days', plug: '230V Type-D/M' },
+      { name: 'United Arab Emirates', shippingBase: 23, transit: '4–6 Business Days', plug: '230V Type-G' },
+      { name: 'Saudi Arabia', shippingBase: 24, transit: '4–7 Business Days', plug: '230V Type-G' },
+      { name: 'Brazil', shippingBase: 29, transit: '6–9 Business Days', plug: '127/220V Type-N' },
+      { name: 'Argentina', shippingBase: 30, transit: '6–9 Business Days', plug: '220V Type-I' },
+      { name: 'Mexico', shippingBase: 22, transit: '4–6 Business Days', plug: '127V Type-A' },
+      { name: 'South Africa', shippingBase: 27, transit: '5–8 Business Days', plug: '230V Type-M' },
+      { name: 'Kenya', shippingBase: 26, transit: '5–8 Business Days', plug: '240V Type-G' },
+      { name: 'Nigeria', shippingBase: 28, transit: '5–8 Business Days', plug: '240V Type-G' },
+      { name: 'Egypt', shippingBase: 24, transit: '4–7 Business Days', plug: '220V Type-C' },
+      { name: 'Turkey', shippingBase: 22, transit: '4–6 Business Days', plug: '230V Type-F' },
+      { name: 'Spain', shippingBase: 21, transit: '4–6 Business Days', plug: '230V Type-F' },
+      { name: 'Italy', shippingBase: 21, transit: '4–6 Business Days', plug: '230V Type-L' },
+      { name: 'Poland', shippingBase: 21, transit: '4–6 Business Days', plug: '230V Type-E' },
+      { name: 'Vietnam', shippingBase: 18, transit: '3–5 Business Days', plug: '220V Type-A/C' },
+      { name: 'Thailand', shippingBase: 18, transit: '3–5 Business Days', plug: '230V Type-A/B/C' },
+      { name: 'Indonesia', shippingBase: 20, transit: '4–6 Business Days', plug: '230V Type-C/F' },
+      { name: 'Philippines', shippingBase: 21, transit: '4–6 Business Days', plug: '220V Type-A/B' },
+      { name: 'New Zealand', shippingBase: 29, transit: '5–8 Business Days', plug: '230V Type-I' }
+    ];
+
+    // =========================================================================
+    // 2. DETERMINISTIC 1,000-PRODUCT AGRICULTURAL EQUIPMENT GENERATOR
+    // =========================================================================
+    const DEPARTMENTS = [
+      {
+        name: 'Smart Drones & Robotics',
+        accent: '#0284C7',
+        bg: '#F0F9FF',
+        powerOptions: ['48V/72V Li-Ion Battery', 'Solar + Battery Hybrid'],
+        brands: ['AeroAgri', 'SkyHarvest', 'RoboField', 'AgriSight', 'TerraBot', 'VortexAg'],
+        templates: [
+          { base: 'Autonomous LiDAR Laser Weeder Rover', sub: 'AI Vision Weed Elimination', minP: 890, maxP: 3400, timeSaved: [82, 95], effort: 'Zero Back-Strain • 100% Autonomous', trad: '4 days manual hand-weeding per hectare', modern: '3.5 hours automated GPS field sweep' },
+          { base: '30L Thermal Crop Spraying Hexacopter Drone', sub: 'Centrifugal Mist Nozzle & Terrain Radar', minP: 1450, maxP: 4200, timeSaved: [88, 96], effort: 'Zero Chemical Exposure', trad: '6 hours heavy backpack spraying', modern: '18 minutes automated flight path' },
+          { base: 'Multispectral Crop Health Mapping Quadcopter', sub: 'NDVI Stress & Pest Early Detection', minP: 620, maxP: 1850, timeSaved: [78, 90], effort: 'One-Tap Smartphone Flight', trad: '2 days walking field inspection', modern: '15 minutes aerial heat-map scan' },
+          { base: 'Autonomous Orchard Bin Carrier Tracked Bot', sub: 'Follow-Me UWB Sensor & 350kg Payload', minP: 1100, maxP: 2900, timeSaved: [75, 88], effort: 'Zero Heavy Lifting', trad: 'Manual wheelbarrow hauling', modern: 'Hands-free auto-follow transport' },
+          { base: 'Precision Granular Seed & Fertilizer Spreader Drone', sub: '360° Rotary Disc & RTK Centimeter GPS', minP: 1350, maxP: 3800, timeSaved: [85, 94], effort: 'Zero Soil Compaction', trad: '5 hours manual broadcast', modern: '22 minutes uniform aerial seeding' }
+        ]
+      },
+      {
+        name: 'Solar Irrigation',
+        accent: '#059669',
+        bg: '#ECFDF5',
+        powerOptions: ['Solar Powered', 'Solar + Battery Hybrid'],
+        brands: ['SunFlow', 'HydroSolar', 'AquaPulse', 'GreenGrid', 'SolPump', 'EcoDrip'],
+        templates: [
+          { base: 'Brushless Submersible Solar Deep-Well Pump Kit', sub: 'MPPT Controller & Dry-Run Protection', minP: 240, maxP: 980, timeSaved: [70, 86], effort: 'Zero Diesel Hauling', trad: 'Daily diesel engine priming & fuel runs', modern: 'Automatic sunrise-to-sunset pumping' },
+          { base: 'Smart Wi-Fi & LoRa Solar Drip Valve Controller', sub: '8-Zone Automated Soil-Triggered Irrigation', minP: 85, maxP: 320, timeSaved: [75, 92], effort: 'App-Controlled From Home', trad: 'Walking fields to open manual flood gates', modern: 'Precision root-zone drip on schedule' },
+          { base: 'Portable Wheeled Solar Surface Irrigation Cart', sub: 'Foldable Monocrystalline Panels & High-Flow Pump', minP: 380, maxP: 1150, timeSaved: [68, 82], effort: 'Roll-and-Pump Mobility', trad: 'Heavy stationary generator setup', modern: '2-minute deployment at any canal' },
+          { base: 'Solar Ultrasonic Pond & Reservoir Aerator', sub: 'Prevents Algae & Oxygenates Irrigation Water', minP: 140, maxP: 460, timeSaved: [65, 80], effort: 'Floating Set-and-Forget', trad: 'Manual chemical water treatment', modern: '24/7 solar-charged oxygenation' },
+          { base: 'Pressure-Compensated Subsurface Drip Tape Reel', sub: 'Anti-Clog Emitter Kit (500m Field Roll)', minP: 65, maxP: 220, timeSaved: [62, 78], effort: 'Saves 65% Water & Weeding', trad: 'Furrow flood watering & weed growth', modern: 'Direct root hydration with zero runoff' }
+        ]
+      },
+      {
+        name: 'Soil & Crop Sensors',
+        accent: '#7C3AED',
+        bg: '#F5F3FF',
+        powerOptions: ['IoT / Low-Power', 'Solar Powered'],
+        brands: ['SenseAg', 'CropPulse', 'SoilIQ', 'LoRaFarm', 'AgriNode', 'FieldMetric'],
+        templates: [
+          { base: '7-in-1 LoRaWAN Wireless NPK, pH & Moisture Probe', sub: '5km Long-Range Telemetry & Mobile Alerts', minP: 75, maxP: 260, timeSaved: [72, 88], effort: 'Instant Lab-Free Readings', trad: 'Waiting 10 days for soil lab results', modern: 'Real-time fertilizer & water prescription' },
+          { base: 'Solar Micro-Climate Field Weather & Frost Station', sub: 'Evapotranspiration, Wind, Rain & Leaf Wetness', minP: 160, maxP: 490, timeSaved: [70, 85], effort: 'Automated Frost & Fungal Alerts', trad: 'Guessing spray windows & frost risk', modern: 'Hyper-local AI spray & frost warnings' },
+          { base: 'Optical Chlorophyll & Nitrogen Leaf Scanner', sub: 'Non-Destructive Instant Crop Nutrition Meter', minP: 120, maxP: 390, timeSaved: [68, 84], effort: 'One-Click Pocket Diagnosis', trad: 'Over-applying expensive urea fertilizer', modern: 'Exact spot-dosing per crop row' },
+          { base: 'Smart Solar Ultrasonic Pest & Rodent Repeller', sub: 'Variable Frequency & PIR Motion Strobe', minP: 38, maxP: 135, timeSaved: [60, 76], effort: 'Chemical-Free Perimeter Guard', trad: 'Nightly crop guarding & trap checks', modern: '24/7 autonomous perimeter deterrence' }
+        ]
+      },
+      {
+        name: 'Ergonomic Hand Tools',
+        accent: '#D97706',
+        bg: '#FFFBEB',
+        powerOptions: ['Manual Ergonomic', '48V/72V Li-Ion Battery'],
+        brands: ['ErgoGrow', 'CarbonAg', 'SwiftCut', 'FeatherFarm', 'ProTiller', 'BioGrip'],
+        templates: [
+          { base: '40V Cordless Brushless Electric Pruning Shears', sub: 'SK5 Titanium Blade (45mm Branch Capacity)', minP: 79, maxP: 230, timeSaved: [74, 88], effort: 'Zero Wrist Fatigue (0.9kg)', trad: 'Painful hand squeezing across 500 trees', modern: 'Effortless 0.2-second trigger snip' },
+          { base: 'Stand-Up Carbon-Fiber Broadfork & Soil Aerator', sub: 'Leverage Fulcrum Pedal — Zero Bending Required', minP: 68, maxP: 185, timeSaved: [60, 75], effort: 'Zero Back-Strain Upright Posture', trad: 'Back-breaking shovel digging', modern: 'Deep 30cm aeration standing upright' },
+          { base: 'Push-Pull Wheeled Oscillating Stirrup Hoe', sub: 'Aircraft Aluminum Frame & Hardened Boron Blade', minP: 58, maxP: 165, timeSaved: [68, 82], effort: 'Walk-Speed Weeding', trad: 'Stooping with short hand hoe', modern: 'Slice weeds at walking pace' },
+          { base: 'Ergonomic Semi-Automatic Seed Planter & Fertilizer Tube', sub: 'Standing Precision Dibbler with Adjustable Depth', minP: 45, maxP: 130, timeSaved: [70, 84], effort: 'Plants & Fertilizes in 1 Motion', trad: 'Bending 2,000 times per acre', modern: 'Drop seed & fertilizer standing tall' },
+          { base: 'Telescopic Ratchet Fruit Picker with Cushioned Basket', sub: '4.5m Carbon Pole — No Ladder Climbing Needed', minP: 42, maxP: 125, timeSaved: [62, 78], effort: 'Ladder-Free Safe Harvesting', trad: 'Moving heavy ladders tree-to-tree', modern: 'Harvest high canopy safely from ground' }
+        ]
+      },
+      {
+        name: 'Mini Tractors & Tillers',
+        accent: '#EA580C',
+        bg: '#FFF7ED',
+        powerOptions: ['48V/72V Li-Ion Battery', 'Hybrid Eco-Drive'],
+        brands: ['VoltTrac', 'PowerFurrow', 'TerraDrive', 'AgriVolt', 'MicroPlow', 'TorqueAg'],
+        templates: [
+          { base: '72V Brushless Electric Walk-Behind Rotary Tiller', sub: 'Whisper-Quiet High-Torque Gearbox & Reverse Drive', minP: 590, maxP: 1690, timeSaved: [76, 89], effort: 'Low-Vibration Ergonomic Handles', trad: '2 days manual hoeing or noisy fumes', modern: 'Till 0.5 hectare in 90 minutes quietly' },
+          { base: 'Compact 4WD Electric Orchard & Greenhouse Tractor', sub: 'Zero-Turn Steering & PTO Implement Hitch', minP: 2400, maxP: 5800, timeSaved: [84, 94], effort: 'Suspension Seat & Power Steering', trad: 'Heavy multi-worker field preparation', modern: 'Single-operator multi-tasking' },
+          { base: 'Cordless Lithium Single-Row Inter-Cultivator Weeder', sub: 'Lightweight 14kg Narrow-Row Power Hoe', minP: 210, maxP: 540, timeSaved: [72, 85], effort: 'One-Handed Maneuverability', trad: 'Manual weeding between tight vegetable rows', modern: 'Fast powered weeding without crop damage' },
+          { base: 'Battery-Powered Hydraulic Dump Wheelbarrow', sub: '300kg Load Capacity & Slope-Assist Brake', minP: 420, maxP: 1120, timeSaved: [68, 82], effort: 'Zero Pushing Strain Uphill', trad: 'Exhausting heavy soil & harvest hauling', modern: 'Motorized climb & push-button dump' }
+        ]
+      },
+      {
+        name: 'Automated Harvesting',
+        accent: '#16A34A',
+        bg: '#F0FDF4',
+        powerOptions: ['48V/72V Li-Ion Battery', 'Hybrid Eco-Drive'],
+        brands: ['ReapFast', 'GrainMax', 'BerryPick', 'HarvTech', 'CropSwift', 'OliveShake'],
+        templates: [
+          { base: 'Lightweight Backpack Brushless Paddy & Wheat Reaper', sub: 'Windrow Collector Guard & Anti-Vibration Harness', minP: 195, maxP: 520, timeSaved: [75, 88], effort: '65% Lighter Than Traditional Scythes', trad: '4 days bent-over sickle harvesting', modern: '1 acre cut & bundled in 2.5 hours' },
+          { base: 'Cordless Telescopic Olive, Nut & Fruit Shaker', sub: 'Carbon-Fiber Prongs with Gentle Bark Cushion', minP: 240, maxP: 680, timeSaved: [78, 90], effort: 'High-Reach Vibrating Harvest', trad: 'Hand-picking branches for days', modern: '95% fruit drop onto tarps in seconds' },
+          { base: 'Portable Vacuum Berry, Tea Leaf & Herb Harvester', sub: 'Variable Suction & Gentle Micro-Blade Trimmer', minP: 175, maxP: 490, timeSaved: [72, 86], effort: 'Direct-to-Bag Clean Collection', trad: 'Slow finger-by-finger plucking', modern: '4x faster clean leaf & berry harvest' },
+          { base: 'Mini Walk-Behind Potato & Root Crop Digger', sub: 'Vibrating Soil-Separation Sieve Bed', minP: 480, maxP: 1290, timeSaved: [80, 91], effort: 'Zero Bruising • Surface Lay-Out', trad: 'Manual spade digging & tuber damage', modern: 'Clean soil-free tubers laid on top' }
+        ]
+      },
+      {
+        name: 'Greenhouse & Hydroponics',
+        accent: '#0D9488',
+        bg: '#F0FDFA',
+        powerOptions: ['Solar Powered', 'IoT / Low-Power'],
+        brands: ['HydroTower', 'GlassGrow', 'MistPro', 'AeroRoot', 'GreenDome', 'NutriFlow'],
+        templates: [
+          { base: 'Vertical 48-Pod Aeroponic Grow Tower System', sub: 'Automated Mist Timer & Full-Spectrum LEDs', minP: 190, maxP: 580, timeSaved: [74, 88], effort: 'Zero Weeding • 90% Less Water', trad: 'Soil bed weeding, tilling & stooping', modern: 'Standing-height year-round leafy harvest' },
+          { base: 'Solar Automated Greenhouse Roof Vent Opener', sub: 'Thermal Wax & Smart Thermostat Actuator', minP: 48, maxP: 165, timeSaved: [65, 82], effort: 'Prevents Heat Stress Automatically', trad: 'Running to open vents every morning/noon', modern: 'Self-regulating climate control' },
+          { base: 'Automatic EC & pH Hydroponic Nutrient Doser', sub: 'Dual Peristaltic Pumps & Smartphone Telemetry', minP: 155, maxP: 440, timeSaved: [76, 90], effort: 'Hands-Free Nutrient Balance', trad: 'Daily manual syringe mixing & testing', modern: '24/7 precision nutrient auto-dosing' },
+          { base: 'High-Pressure Fogger & Cooling Misting Kit', sub: 'Anti-Drip Brass Nozzles & Digital Cycle Timer', minP: 72, maxP: 240, timeSaved: [64, 79], effort: 'Drops Canopy Temp by 10°C', trad: 'Manual hose misting in peak heat', modern: 'Automated humidity & cooling cycles' }
+        ]
+      },
+      {
+        name: 'Livestock & Dairy Tech',
+        accent: '#2563EB',
+        bg: '#EFF6FF',
+        powerOptions: ['Solar Powered', '48V/72V Li-Ion Battery'],
+        brands: ['DairyPulse', 'PastureTech', 'HerdSense', 'SolarFence', 'MilkFlow', 'RanchBot'],
+        templates: [
+          { base: 'Portable Battery Pulse Milking Machine (2-Cow/Goat)', sub: 'Food-Grade 304 Stainless Tank & Gentle Silicone Liners', minP: 260, maxP: 740, timeSaved: [75, 88], effort: 'Zero Hand Strain • Hygienic Closed System', trad: '45 minutes painful hand milking', modern: '6 minutes gentle, sanitary milking' },
+          { base: 'Smart Solar Electric Rotational Grazing Energizer', sub: '15km Range with Fault-Alert Indicator', minP: 95, maxP: 290, timeSaved: [70, 84], effort: 'Move Paddocks in 5 Minutes', trad: 'Constant herding & permanent fence repair', modern: 'Automated pasture rotation' },
+          { base: 'Automated Heated & Self-Filling Livestock Waterer', sub: 'Float-Valve Stainless Bowl — Zero Overflow', minP: 55, maxP: 185, timeSaved: [68, 82], effort: 'Zero Bucket Carrying', trad: 'Hauling heavy water buckets twice daily', modern: 'Continuous fresh clean water on demand' },
+          { base: 'Solar Automatic Poultry Coop Door & Predator Guard', sub: 'Light-Sensor & Programmable Timer with Anti-Pinch', minP: 52, maxP: 145, timeSaved: [72, 86], effort: 'Sleep In Without Dawn Coop Runs', trad: 'Walking out at dawn & dusk every day', modern: 'Automated sunrise/sunset security' }
+        ]
+      },
+      {
+        name: 'Post-Harvest & Milling',
+        accent: '#9333EA',
+        bg: '#FAF5FF',
+        powerOptions: ['Solar Powered', '48V/72V Li-Ion Battery', 'Hybrid Eco-Drive'],
+        brands: ['SunDry', 'MillCraft', 'GrainGuard', 'CleanSeed', 'AgroPack', 'PureMill'],
+        templates: [
+          { base: 'Hybrid Solar Polycarbonate Tunnel Crop Dehydrator', sub: '12 Stainless Trays & Solar Exhaust Fans', minP: 220, maxP: 790, timeSaved: [74, 88], effort: 'Dust-Free & Rain-Proof Drying', trad: '5 days open-sun drying & bird/rain loss', modern: '3x faster hygienic spice & fruit drying' },
+          { base: 'High-Speed Electric Maize, Rice & Grain Thresher', sub: '99.5% Clean Separation & Auto-Chaff Blower', minP: 290, maxP: 880, timeSaved: [84, 94], effort: 'Processes 600kg/Hour Effortlessly', trad: 'Days of exhausting manual threshing', modern: '1 ton threshed & bagged in 90 minutes' },
+          { base: 'Digital Pinless Grain & Spice Moisture Analyzer', sub: 'Instant Calibration for 24 Crops with LCD', minP: 65, maxP: 195, timeSaved: [70, 85], effort: 'Prevents Mold & Post-Harvest Loss', trad: 'Guessing dryness by biting grains', modern: '1-second storage safety verification' },
+          { base: 'Automated Vacuum Grain & Spice Sealer Station', sub: 'Heavy-Duty Commercial Chamber for Export Bags', minP: 145, maxP: 460, timeSaved: [68, 82], effort: 'Extends Shelf Life by 300%', trad: 'Manual tying & weevil spoilage', modern: 'Airtight commercial packaging in seconds' }
+        ]
+      }
+    ];
+
+    const TECH_DESCRIPTORS = [
+      'Pro Gen-4', 'Ultra-Light', 'Smart IoT', 'Heavy-Duty', 'Eco-Solar', 'Precision RTK',
+      'Brushless X2', 'All-Terrain', 'Commercial', 'Compact', 'Turbo-Flow', 'Auto-Steer'
+    ];
+
+    // Deterministic seeded pseudo-random helper so all 1,000 products stay consistent
+    function seededRandom(seed) {
+      const x = Math.sin(seed * 9301 + 49297) * 233280;
+      return x - Math.floor(x);
+    }
+
+    function generate1000Products() {
+      const list = [];
+      for (let i = 1; i <= 1000; i++) {
+        const deptIndex = (i - 1) % DEPARTMENTS.length;
+        const dept = DEPARTMENTS[deptIndex];
+        const tplIndex = Math.floor(seededRandom(i * 3) * dept.templates.length);
+        const tpl = dept.templates[tplIndex];
+        const brand = dept.brands[Math.floor(seededRandom(i * 7) * dept.brands.length)];
+        const desc = TECH_DESCRIPTORS[Math.floor(seededRandom(i * 11) * TECH_DESCRIPTORS.length)];
+        const power = dept.powerOptions[Math.floor(seededRandom(i * 13) * dept.powerOptions.length)];
+
+        const modelCode = `${brand.slice(0, 2).toUpperCase()}-${100 + ((i * 17) % 899)}`;
+        const name = `${brand} ${modelCode} ${desc} ${tpl.base}`;
+
+        const priceSpan = tpl.maxP - tpl.minP;
+        const priceUSD = Number((tpl.minP + seededRandom(i * 19) * priceSpan).toFixed(2));
+        const hasDiscount = seededRandom(i * 23) > 0.35;
+        const discountPct = hasDiscount ? Math.floor(10 + seededRandom(i * 29) * 28) : 0;
+        const listPriceUSD = hasDiscount ? Number((priceUSD / (1 - discountPct / 100)).toFixed(2)) : priceUSD;
+
+        const timeSavedPct = Math.floor(tpl.timeSaved[0] + seededRandom(i * 31) * (tpl.timeSaved[1] - tpl.timeSaved[0]));
+        const rating = Number((3.9 + seededRandom(i * 37) * 1.1).toFixed(1));
+        const reviewCount = Math.floor(18 + seededRandom(i * 41) * 1420);
+        const isPrimeExpress = seededRandom(i * 43) > 0.22;
+        const isBestSeller = i <= 60 || seededRandom(i * 47) > 0.86;
+        const isNew2026 = i > 820 || seededRandom(i * 53) > 0.82;
+        const weightKg = Number((1.2 + seededRandom(i * 59) * 38).toFixed(1));
+
+        list.push({
+          id: i,
+          sku: `AGP-${String(i).padStart(4, '0')}`,
+          name,
+          subtitle: tpl.sub,
+          category: dept.name,
+          brand,
+          powerSource: power,
+          priceUSD,
+          listPriceUSD,
+          discountPct,
+          rating: Math.min(5.0, rating),
+          reviewCount,
+          timeSavedPct,
+          effortBadge: tpl.effort,
+          traditionalCompare: tpl.trad,
+          modernCompare: tpl.modern,
+          isPrimeExpress,
+          isBestSeller,
+          isNew2026,
+          weightKg,
+          accent: dept.accent,
+          bg: dept.bg,
+          deptIndex,
+          variantSeed: i % 6,
+          warranty: i % 2 === 0 ? '3-Year Global Motor & Battery Warranty' : '2-Year International Farm Protection',
+          connectivity: power.includes('IoT') || dept.name.includes('Drones') || dept.name.includes('Sensors')
+            ? 'LoRaWAN + Bluetooth 5.3 + iOS/Android App'
+            : 'Weatherproof IP66 Direct Control'
+        });
+      }
+      return list;
+    }
+
+    const PRODUCTS = generate1000Products();
+
+    // =========================================================================
+    // 3. BESPOKE SVG TECHNICAL HARDWARE ILLUSTRATION ENGINE (ZERO BROKEN IMAGES)
+    // =========================================================================
+    function renderProductArtwork(product, sizeClass = 'w-32 h-32') {
+      const c = product.accent;
+      const idx = product.deptIndex;
+      const v = product.variantSeed;
+
+      // Distinct technical machinery vector graphics per department + model variant accents
+      const svgs = [
+        // 0: Smart Drones & Robotics
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="48" y="54" width="44" height="24" rx="6" fill="#FFFFFF" stroke="${c}" stroke-width="2.6"/>
+          <circle cx="70" cy="66" r="6" fill="${c}" fill-opacity="0.2"/>
+          <path d="M48 58L22 38M92 58L118 38M48 74L22 94M92 74L118 94" stroke="#334155" stroke-width="3"/>
+          <ellipse cx="22" cy="38" rx="16" ry="3.5" fill="${c}" fill-opacity="0.25"/>
+          <ellipse cx="118" cy="38" rx="16" ry="3.5" fill="${c}" fill-opacity="0.25"/>
+          <ellipse cx="22" cy="94" rx="16" ry="3.5" fill="${c}" fill-opacity="0.25"/>
+          <ellipse cx="118" cy="94" rx="16" ry="3.5" fill="${c}" fill-opacity="0.25"/>
+          <path d="M55 78v16h30V78" stroke="#0F172A"/>
+          <path d="M42 108c14-6 42-6 56 0" stroke="#10B981" stroke-dasharray="3 3"/>
+          <circle cx="${35 + v * 12}" cy="114" r="2" fill="#10B981"/>
+        </svg>`,
+
+        // 1: Solar Irrigation
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="24,32 82,24 94,64 36,72" fill="#1E293B" stroke="${c}" stroke-width="2.5"/>
+          <path d="M53 28l12 40M30 52l58-8" stroke="#38BDF8" stroke-width="1.4"/>
+          <path d="M64 68v24h36" stroke="#334155" stroke-width="3"/>
+          <rect x="94" y="80" width="24" height="26" rx="4" fill="#FFFFFF" stroke="${c}" stroke-width="2.5"/>
+          <path d="M106 66v14M100 66c0-6 12-6 12 0" stroke="#0284C7"/>
+          <circle cx="112" cy="54" r="3" fill="#0284C7"/>
+          <circle cx="102" cy="48" r="2.5" fill="#0284C7"/>
+          <circle cx="24" cy="105" r="10" fill="#FBBF24" stroke="#F59E0B"/>
+        </svg>`,
+
+        // 2: Soil & Crop Sensors
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="52" y="34" width="36" height="44" rx="6" fill="#FFFFFF" stroke="${c}" stroke-width="2.6"/>
+          <rect x="59" y="42" width="22" height="14" rx="2" fill="${c}" fill-opacity="0.18"/>
+          <path d="M70 34V18" stroke="#0F172A" stroke-width="2.8"/>
+          <path d="M58 22a16 16 0 0 1 24 0M52 16a24 24 0 0 1 36 0" stroke="#10B981" stroke-width="2"/>
+          <path d="M63 78v36l7 8 7-8V78" fill="#CBD5E1" stroke="#334155"/>
+          <path d="M30 106h80" stroke="#92400E" stroke-width="3" stroke-dasharray="5 3"/>
+        </svg>`,
+
+        // 3: Ergonomic Hand Tools
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 98c12-18 28-30 44-34l28-24c6 6 2 18-10 24L68 76c-6 16-18 28-30 34z" fill="#FFFFFF" stroke="${c}"/>
+          <path d="M84 46l24-16c4 4 2 12-6 16L84 54" fill="#E2E8F0" stroke="#334155"/>
+          <rect x="34" y="88" width="22" height="12" rx="4" transform="rotate(-35 34 88)" fill="${c}" fill-opacity="0.25"/>
+          <circle cx="72" cy="64" r="3.5" fill="#0F172A"/>
+        </svg>`,
+
+        // 4: Mini Tractors & Tillers
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="46" y="48" width="46" height="28" rx="6" fill="#FFFFFF" stroke="${c}" stroke-width="2.6"/>
+          <path d="M46 56L24 38h-10M46 66L26 48" stroke="#334155" stroke-width="3"/>
+          <circle cx="64" cy="88" r="18" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+          <circle cx="64" cy="88" r="7" fill="${c}"/>
+          <path d="M92 72l18 14M98 92l14-14M104 72v24" stroke="#475569" stroke-width="2.8"/>
+          <rect x="54" y="40" width="24" height="8" rx="2" fill="#10B981" stroke="#059669"/>
+        </svg>`,
+
+        // 5: Automated Harvesting
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 84h54l18-24H44L26 84z" fill="#FFFFFF" stroke="${c}" stroke-width="2.6"/>
+          <circle cx="38" cy="94" r="10" fill="#1E293B"/>
+          <circle cx="76" cy="94" r="10" fill="#1E293B"/>
+          <path d="M98 60l18 24H80" stroke="#334155" stroke-width="2.6"/>
+          <path d="M104 84v12M110 84v12M116 84v12" stroke="#F59E0B" stroke-width="2.5"/>
+          <path d="M52 60V42h24v18" fill="${c}" fill-opacity="0.2"/>
+        </svg>`,
+
+        // 6: Greenhouse & Hydroponics
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="58" y="26" width="24" height="82" rx="6" fill="#FFFFFF" stroke="${c}" stroke-width="2.6"/>
+          <ellipse cx="70" cy="110" rx="26" ry="8" fill="${c}" fill-opacity="0.2"/>
+          <path d="M58 44l-14-6c2-8 10-10 14-4M82 54l14-6c-2-8-10-10-14-4M58 72l-14-6c2-8 10-10 14-4M82 82l14-6c-2-8-10-10-14-4" stroke="#16A34A" fill="#DCFCE7"/>
+        </svg>`,
+
+        // 7: Livestock & Dairy Tech
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="44" y="46" width="36" height="54" rx="8" fill="#FFFFFF" stroke="${c}" stroke-width="2.6"/>
+          <path d="M50 46v-8h24v8" stroke="#334155"/>
+          <path d="M80 58c16 0 22 10 22 24" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="94" y="82" width="16" height="18" rx="4" fill="#DBEAFE" stroke="${c}"/>
+          <circle cx="62" cy="70" r="8" fill="${c}" fill-opacity="0.2"/>
+        </svg>`,
+
+        // 8: Post-Harvest & Milling
+        `<svg class="${sizeClass}" viewBox="0 0 140 140" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="44,26 96,26 84,54 56,54" fill="${c}" fill-opacity="0.2" stroke="${c}" stroke-width="2.5"/>
+          <rect x="46" y="54" width="48" height="44" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+          <circle cx="70" cy="76" r="11" stroke="${c}" stroke-width="2.5"/>
+          <path d="M70 65v22M59 76h22" stroke="${c}"/>
+          <path d="M52 98l-6 14M88 98l6 14" stroke="#0F172A" stroke-width="3"/>
+        </svg>`
+      ];
+
+      return svgs[idx] || svgs[0];
+    }
+
+    function renderStarRating(rating) {
+      const fullStars = Math.floor(rating);
+      const halfStar = rating - fullStars >= 0.4;
+      let html = '<span class="inline-flex items-center text-amz-amber">';
+      for (let i = 0; i < 5; i++) {
+        if (i < fullStars) {
+          html += '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>';
+        } else if (i === fullStars && halfStar) {
+          html += '<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" opacity="0.55"/></svg>';
+        } else {
+          html += '<svg class="w-3.5 h-3.5 text-gray-300 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>';
+        }
+      }
+      html += '</span>';
+      return html;
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE (PERSISTED IN LOCALSTORAGE)
+    // =========================================================================
+    let appState = {
+      currency: localStorage.getItem('agro_currency') || 'USD',
+      country: localStorage.getItem('agro_country') || 'United States',
+      department: 'All',
+      searchQuery: '',
+      minTimeSaved: 0,
+      powerSource: 'All',
+      minRating: 0,
+      maxPriceUSD: 6000,
+      expressOnly: false,
+      dealsOnly: false,
+      bestSellerOnly: false,
+      sortBy: 'featured',
+      currentPage: 1,
+      perPage: 24,
+      cart: JSON.parse(localStorage.getItem('agro_cart')) || [],
+      orders: JSON.parse(localStorage.getItem('agro_orders')) || [],
+      userReviews: JSON.parse(localStorage.getItem('agro_reviews')) || {}
+    };
+
+    function formatMoney(usdAmount) {
+      const cfg = CURRENCIES[appState.currency] || CURRENCIES.USD;
+      const converted = usdAmount * cfg.rate;
+      return `${cfg.symbol}${converted.toLocaleString(undefined, {
+        minimumFractionDigits: cfg.decimals,
+        maximumFractionDigits: cfg.decimals
+      })}`;
+    }
+
+    function getSelectedCountryObj() {
+      return COUNTRIES.find(c => c.name === appState.country) || COUNTRIES[0];
+    }
+
+    // =========================================================================
+    // 5. FILTERING, SORTING & PAGINATION PIPELINE OVER 1,000 PRODUCTS
+    // =========================================================================
+    function getFilteredProducts() {
+      return PRODUCTS.filter(p => {
+        if (appState.department !== 'All' && p.category !== appState.department) return false;
+        if (appState.minTimeSaved > 0 && p.timeSavedPct < appState.minTimeSaved) return false;
+        if (appState.powerSource !== 'All' && p.powerSource !== appState.powerSource) return false;
+        if (appState.minRating > 0 && p.rating < appState.minRating) return false;
+        if (p.priceUSD > appState.maxPriceUSD) return false;
+        if (appState.expressOnly && !p.isPrimeExpress) return false;
+        if (appState.dealsOnly && p.discountPct === 0) return false;
+        if (appState.bestSellerOnly && !p.isBestSeller) return false;
+
+        if (appState.searchQuery) {
+          const q = appState.searchQuery.toLowerCase();
+          const haystack = `${p.name} ${p.subtitle} ${p.category} ${p.brand} ${p.sku} ${p.powerSource} ${p.effortBadge}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function getSortedProducts(list) {
+      const arr = [...list];
+      switch (appState.sortBy) {
+        case 'timesaved-desc':
+          return arr.sort((a, b) => b.timeSavedPct - a.timeSavedPct);
+        case 'price-asc':
+          return arr.sort((a, b) => a.priceUSD - b.priceUSD);
+        case 'price-desc':
+          return arr.sort((a, b) => b.priceUSD - a.priceUSD);
+        case 'rating-desc':
+          return arr.sort((a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount);
+        case 'newest':
+          return arr.sort((a, b) => (b.isNew2026 - a.isNew2026) || (b.id - a.id));
+        default:
+          return arr;
+      }
+    }
+
+    function renderFilterSidebars() {
+      // Calculate live department counts matching non-department filters
+      const deptCounts = {};
+      DEPARTMENTS.forEach(d => deptCounts[d.name] = 0);
+      PRODUCTS.forEach(p => {
+        if (p.priceUSD <= appState.maxPriceUSD && p.timeSavedPct >= appState.minTimeSaved && p.rating >= appState.minRating) {
+          deptCounts[p.category] = (deptCounts[p.category] || 0) + 1;
+        }
+      });
+
+      const powerTypes = ['All', 'Solar Powered', '48V/72V Li-Ion Battery', 'Manual Ergonomic', 'Solar + Battery Hybrid', 'IoT / Low-Power', 'Hybrid Eco-Drive'];
+
+      const sidebarHTML = `
+        <!-- Department Filter -->
+        <div>
+          <h4 class="font-bold text-gray-900 text-[13px] mb-2">Department</h4>
+          <ul class="space-y-1.5">
+            <li>
+              <button onclick="setFilter('department', 'All')" class="w-full text-left flex justify-between hover:text-amz-tealHover ${appState.department === 'All' ? 'font-bold text-gray-900' : 'text-gray-700'}">
+                <span>All Departments</span>
+                <span class="text-gray-400">(1,000)</span>
+              </button>
+            </li>
+            ${DEPARTMENTS.map(d => `
+              <li>
+                <button onclick="setFilter('department', '${d.name}')" class="w-full text-left flex justify-between hover:text-amz-tealHover ${appState.department === d.name ? 'font-bold text-amz-tealHover' : 'text-gray-700'}">
+                  <span class="truncate pr-1">${d.name}</span>
+                  <span class="text-gray-400">(${deptCounts[d.name] || 0})</span>
+                </button>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <hr class="border-gray-200" />
+
+        <!-- Time-Saving Impact Filter -->
+        <div>
+          <h4 class="font-bold text-gray-900 text-[13px] mb-2">⚡ Farmer Time-Saving Impact</h4>
+          <ul class="space-y-1.5">
+            ${[
+              { label: 'All Speed Ratings', val: 0 },
+              { label: '60%+ Faster Than Manual', val: 60 },
+              { label: '75%+ Faster (High Efficiency)', val: 75 },
+              { label: '85%+ Automated Labor Saver', val: 85 }
+            ].map(opt => `
+              <li>
+                <button onclick="setFilter('minTimeSaved', ${opt.val})" class="text-left hover:text-amz-tealHover ${appState.minTimeSaved === opt.val ? 'font-bold text-amz-emerald' : 'text-gray-700'}">
+                  ${opt.label}
+                </button>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <hr class="border-gray-200" />
+
+        <!-- Power & Effort Source -->
+        <div>
+          <h4 class="font-bold text-gray-900 text-[13px] mb-2">Power & Energy Source</h4>
+          <ul class="space-y-1.5">
+            ${powerTypes.map(pt => `
+              <li>
+                <label class="flex items-center gap-2 cursor-pointer text-gray-700 hover:text-amz-tealHover">
+                  <input type="radio" name="powerFilter" ${appState.powerSource === pt ? 'checked' : ''} onchange="setFilter('powerSource', '${pt}')" class="accent-amz-amber" />
+                  <span class="${appState.powerSource === pt ? 'font-bold text-gray-900' : ''}">${pt}</span>
+                </label>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <hr class="border-gray-200" />
+
+        <!-- Customer Review Filter -->
+        <div>
+          <h4 class="font-bold text-gray-900 text-[13px] mb-2">Avg. Farmer Review</h4>
+          <ul class="space-y-1.5">
+            ${[4.5, 4.0, 3.8].map(stars => `
+              <li>
+                <button onclick="setFilter('minRating', ${appState.minRating === stars ? 0 : stars})" class="flex items-center gap-1.5 hover:text-amz-tealHover ${appState.minRating === stars ? 'font-bold text-gray-900' : 'text-gray-700'}">
+                  ${renderStarRating(stars)}
+                  <span>& Up</span>
+                </button>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <hr class="border-gray-200" />
+
+        <!-- Price Range Filter -->
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <h4 class="font-bold text-gray-900 text-[13px]">Max Price</h4>
+            <span class="font-bold text-amz-teal">${formatMoney(appState.maxPriceUSD)}</span>
+          </div>
+          <input
+            type="range"
+            min="50"
+            max="6000"
+            step="50"
+            value="${appState.maxPriceUSD}"
+            onchange="setFilter('maxPriceUSD', Number(this.value))"
+            class="w-full accent-amz-amber cursor-pointer"
+          />
+          <div class="grid grid-cols-2 gap-1.5 mt-2">
+            <button onclick="setFilter('maxPriceUSD', 150)" class="border border-gray-300 rounded py-1 hover:bg-gray-100">Under ${formatMoney(150)}</button>
+            <button onclick="setFilter('maxPriceUSD', 500)" class="border border-gray-300 rounded py-1 hover:bg-gray-100">Under ${formatMoney(500)}</button>
+            <button onclick="setFilter('maxPriceUSD', 1500)" class="border border-gray-300 rounded py-1 hover:bg-gray-100">Under ${formatMoney(1500)}</button>
+            <button onclick="setFilter('maxPriceUSD', 6000)" class="border border-gray-300 rounded py-1 hover:bg-gray-100">All Prices</button>
+          </div>
+        </div>
+
+        <hr class="border-gray-200" />
+
+        <!-- Global Express & Deals Toggles -->
+        <div class="space-y-2">
+          <h4 class="font-bold text-gray-900 text-[13px]">Shipping & Deals</h4>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" ${appState.expressOnly ? 'checked' : ''} onchange="setFilter('expressOnly', this.checked)" class="accent-amz-amber" />
+            <span class="font-semibold text-amz-teal">✈️ AgroPrime Global Express</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" ${appState.dealsOnly ? 'checked' : ''} onchange="setFilter('dealsOnly', this.checked)" class="accent-amz-amber" />
+            <span>🏷️ Today's Farm Deals</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" ${appState.bestSellerOnly ? 'checked' : ''} onchange="setFilter('bestSellerOnly', this.checked)" class="accent-amz-amber" />
+            <span>🏆 Best Sellers Only</span>
+          </label>
+        </div>
+      `;
+
+      document.getElementById('desktopFilterSidebar').innerHTML = sidebarHTML;
+      document.getElementById('mobileFilterContent').innerHTML = sidebarHTML;
+    }
+
+    function renderCatalog() {
+      renderFilterSidebars();
+
+      const filtered = getSortedProducts(getFilteredProducts());
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / appState.perPage));
+      if (appState.currentPage > totalPages) appState.currentPage = 1;
+
+      const startIdx = (appState.currentPage - 1) * appState.perPage;
+      const endIdx = Math.min(startIdx + appState.perPage, totalItems);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      // Update Summary Header
+      const rangeText = totalItems === 0 ? '0 results' : `${startIdx + 1}-${endIdx} of ${totalItems.toLocaleString()} results`;
+      document.getElementById('resultsRangeText').textContent = rangeText;
+      document.getElementById('filteredTotalCount').textContent = totalItems.toLocaleString();
+      document.getElementById('currentPageLabel').textContent = appState.currentPage;
+      document.getElementById('totalPagesLabel').textContent = totalPages;
+      document.getElementById('jumpPageInput').max = totalPages;
+
+      const filterLabel = appState.searchQuery
+        ? `"${appState.searchQuery}"`
+        : appState.department !== 'All'
+        ? `"${appState.department}"`
+        : `"All Modern Agricultural Equipment"`;
+      document.getElementById('activeFilterSummary').textContent = filterLabel;
+
+      const hasActiveFilters =
+        appState.department !== 'All' ||
+        appState.searchQuery !== '' ||
+        appState.minTimeSaved > 0 ||
+        appState.powerSource !== 'All' ||
+        appState.minRating > 0 ||
+        appState.maxPriceUSD < 6000 ||
+        appState.expressOnly ||
+        appState.dealsOnly ||
+        appState.bestSellerOnly;
+
+      document.getElementById('clearFiltersBtn').classList.toggle('hidden', !hasActiveFilters);
+
+      // Render Active Chips
+      const chips = [];
+      if (appState.department !== 'All') chips.push({ label: `Dept: ${appState.department}`, clear: () => setFilter('department', 'All') });
+      if (appState.minTimeSaved > 0) chips.push({ label: `⚡ ${appState.minTimeSaved}%+ Faster`, clear: () => setFilter('minTimeSaved', 0) });
+      if (appState.powerSource !== 'All') chips.push({ label: `Power: ${appState.powerSource}`, clear: () => setFilter('powerSource', 'All') });
+      if (appState.minRating > 0) chips.push({ label: `${appState.minRating}★ & Up`, clear: () => setFilter('minRating', 0) });
+      if (appState.maxPriceUSD < 6000) chips.push({ label: `Max ${formatMoney(appState.maxPriceUSD)}`, clear: () => setFilter('maxPriceUSD', 6000) });
+      if (appState.expressOnly) chips.push({ label: `Global Express`, clear: () => setFilter('expressOnly', false) });
+      if (appState.dealsOnly) chips.push({ label: `Today's Deals`, clear: () => setFilter('dealsOnly', false) });
+      if (appState.bestSellerOnly) chips.push({ label: `Best Sellers`, clear: () => setFilter('bestSellerOnly', false) });
+
+      const chipsEl = document.getElementById('activeChipsContainer');
+      chipsEl.innerHTML = chips.map((c, idx) => `
+        <span class="inline-flex items-center gap-1.5 bg-white border border-gray-300 rounded-full px-3 py-1 text-xs font-medium text-gray-800 shadow-2xs">
+          <span>${c.label}</span>
+          <button onclick="removeChip(${idx})" class="text-gray-400 hover:text-gray-900 font-bold">✕</button>
+        </span>
+      `).join('');
+      window._activeChips = chips;
+
+      const grid = document.getElementById('productsGrid');
+      const noResults = document.getElementById('noResultsBox');
+
+      if (pageItems.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        document.getElementById('paginationBar').classList.add('hidden');
+        return;
+      }
+
+      noResults.classList.add('hidden');
+      document.getElementById('paginationBar').classList.remove('hidden');
+
+      const countryObj = getSelectedCountryObj();
+
+      grid.innerHTML = pageItems.map(p => {
+        return `
+          <article class="bg-white border border-gray-200 rounded-sm flex flex-col justify-between hover:shadow-md transition-shadow relative overflow-hidden">
+            <!-- Top Amazon Ribbon Badges -->
+            <div class="flex items-center justify-between px-2.5 pt-2">
+              ${p.isBestSeller
+                ? `<span class="bg-[#E47911] text-white text-[10px] font-bold px-2 py-0.5 rounded-r-sm -ml-2.5">Best Seller</span>`
+                : p.isNew2026
+                ? `<span class="bg-amz-navy text-amz-amber text-[10px] font-bold px-2 py-0.5 rounded-r-sm -ml-2.5">2026 Smart Tech</span>`
+                : `<span class="text-[10px] text-gray-400 font-mono">${p.sku}</span>`
+              }
+              <span class="bg-emerald-50 text-amz-emerald border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                ⚡ Saves ${p.timeSavedPct}% Time
+              </span>
+            </div>
+
+            <!-- Studio Hardware Illustration Stage -->
+            <div onclick="openProductDetail(${p.id})" style="background-color: ${p.bg};" class="cursor-pointer mx-2.5 mt-2 h-44 rounded flex flex-col items-center justify-center relative group">
+              ${renderProductArtwork(p, 'w-32 h-32 group-hover:scale-105 transition-transform duration-200')}
+              <span class="mt-1 text-[10px] font-semibold text-gray-600 bg-white/90 px-2 py-0.5 rounded border border-gray-200">
+                ${p.powerSource}
+              </span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-3 flex-1 flex flex-col justify-between">
+              <div>
+                <span class="text-[11px] text-amz-teal font-medium">${p.brand} • ${p.category}</span>
+                <h2 onclick="openProductDetail(${p.id})" class="cursor-pointer text-sm font-medium text-gray-900 hover:text-amz-tealHover line-clamp-2 leading-snug mt-0.5">
+                  ${p.name}
+                </h2>
+
+                <!-- Star Rating -->
+                <div class="flex items-center gap-1 mt-1">
+                  ${renderStarRating(p.rating)}
+                  <span class="text-xs font-semibold text-gray-700">${p.rating.toFixed(1)}</span>
+                  <span class="text-xs text-amz-teal">(${p.reviewCount.toLocaleString()})</span>
+                </div>
+
+                <!-- Effort Reduction Pill -->
+                <p class="text-[11px] text-amz-emerald font-semibold mt-1">✓ ${p.effortBadge}</p>
+
+                <!-- Amazon Deal & Price Block -->
+                <div class="mt-2">
+                  ${p.discountPct > 0 ? `
+                    <div class="flex items-center gap-1.5 mb-0.5">
+                      <span class="bg-[#CC0C39] text-white text-[11px] font-bold px-1.5 py-0.5 rounded-xs">-${p.discountPct}%</span>
+                      <span class="text-[11px] font-bold text-[#CC0C39]">Farm Deal</span>
+                    </div>
+                  ` : ''}
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="text-xl font-bold text-gray-900">${formatMoney(p.priceUSD)}</span>
+                    ${p.discountPct > 0 ? `<span class="text-xs text-gray-500 line-through">${formatMoney(p.listPriceUSD)}</span>` : ''}
+                  </div>
+                </div>
+
+                <!-- Worldwide Delivery & Prime Badge -->
+                <div class="mt-1.5 text-[11px] text-gray-600 space-y-0.5">
+                  ${p.isPrimeExpress
+                    ? `<p class="font-bold text-amz-teal flex items-center gap-1"><span class="text-amz-amber font-extrabold">✓prime</span> Global Express</p>`
+                    : `<p class="text-gray-500">Standard International Freight</p>`
+                  }
+                  <p>Delivers to <strong class="text-gray-800">${countryObj.name}</strong> (${countryObj.transit})</p>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="pt-3 mt-2 flex gap-1.5">
+                <button onclick="addToCart(${p.id}, 1)" class="flex-1 amz-btn-yellow font-semibold text-xs py-2 rounded-full transition-colors">
+                  Add to Cart
+                </button>
+                <button onclick="openProductDetail(${p.id})" class="px-3 py-2 border border-gray-300 hover:bg-gray-100 rounded-full text-xs font-medium text-gray-700">
+                  Specs
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      renderPaginationControls(totalPages);
+    }
+
+    function renderPaginationControls(totalPages) {
+      const container = document.getElementById('paginationButtons');
+      const cur = appState.currentPage;
+      let html = '';
+
+      html += `<button ${cur === 1 ? 'disabled' : ''} onclick="goToPage(${cur - 1})" class="px-3 py-1.5 border border-gray-300 rounded text-xs font-semibold ${cur === 1 ? 'text-gray-300 cursor-not-allowed' : 'hover:bg-gray-100 text-gray-800'}">← Previous</button>`;
+
+      const pages = new Set([1, totalPages, cur - 1, cur, cur + 1].filter(n => n >= 1 && n <= totalPages));
+      const sortedPages = Array.from(pages).sort((a, b) => a - b);
+
+      let prev = 0;
+      sortedPages.forEach(p => {
+        if (p - prev > 1) {
+          html += `<span class="px-1.5 text-gray-400 text-xs">...</span>`;
+        }
+        html += `<button onclick="goToPage(${p})" class="px-3 py-1.5 border rounded text-xs font-bold ${p === cur ? 'border-amz-amber bg-amber-50 text-gray-900' : 'border-gray-300 hover:bg-gray-100 text-gray-700'}">${p}</button>`;
+        prev = p;
+      });
+
+      html += `<button ${cur === totalPages ? 'disabled' : ''} onclick="goToPage(${cur + 1})" class="px-3 py-1.5 border border-gray-300 rounded text-xs font-semibold ${cur === totalPages ? 'text-gray-300 cursor-not-allowed' : 'hover:bg-gray-100 text-gray-800'}">Next →</button>`;
+      container.innerHTML = html;
+    }
+
+    function goToPage(page) {
+      appState.currentPage = page;
+      renderCatalog();
+      scrollToCatalog();
+    }
+
+    function jumpToPage() {
+      const val = Number(document.getElementById('jumpPageInput').value);
+      const totalPages = Math.max(1, Math.ceil(getFilteredProducts().length / appState.perPage));
+      if (val >= 1 && val <= totalPages) {
+        goToPage(val);
+      }
+    }
+
+    function removeChip(idx) {
+      if (window._activeChips && window._activeChips[idx]) {
+        window._activeChips[idx].clear();
+      }
+    }
+
+    function setFilter(key, value) {
+      appState[key] = value;
+      appState.currentPage = 1;
+      if (key === 'department') {
+        document.getElementById('searchDeptSelect').value = value;
+      }
+      renderCatalog();
+    }
+
+    function resetAllFilters() {
+      appState.department = 'All';
+      appState.searchQuery = '';
+      appState.minTimeSaved = 0;
+      appState.powerSource = 'All';
+      appState.minRating = 0;
+      appState.maxPriceUSD = 6000;
+      appState.expressOnly = false;
+      appState.dealsOnly = false;
+      appState.bestSellerOnly = false;
+      appState.sortBy = 'featured';
+      appState.currentPage = 1;
+
+      document.getElementById('mainSearchInput').value = '';
+      document.getElementById('searchDeptSelect').value = 'All';
+      document.getElementById('sortSelect').value = 'featured';
+      renderCatalog();
+    }
+
+    function resetToHome(e) {
+      if (e) e.preventDefault();
+      closeProductDetail();
+      resetAllFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectCategoryAndScroll(deptName) {
+      closeProductDetail();
+      setFilter('department', deptName);
+      scrollToCatalog();
+    }
+
+    function applyQuickPreset(preset) {
+      closeProductDetail();
+      resetAllFilters();
+      if (preset === 'deals') {
+        appState.dealsOnly = true;
+      } else if (preset === 'timesaver') {
+        appState.minTimeSaved = 80;
+        appState.sortBy = 'timesaved-desc';
+        document.getElementById('sortSelect').value = 'timesaved-desc';
+      } else if (preset === 'solar') {
+        appState.powerSource = 'Solar Powered';
+      } else if (preset === 'bestsellers') {
+        appState.bestSellerOnly = true;
+      } else if (preset === 'ergonomic') {
+        appState.department = 'Ergonomic Hand Tools';
+        document.getElementById('searchDeptSelect').value = 'Ergonomic Hand Tools';
+      } else if (preset === 'express') {
+        appState.expressOnly = true;
+      }
+      renderCatalog();
+      scrollToCatalog();
+    }
+
+    function handleDeptDropdownChange(val) {
+      closeProductDetail();
+      setFilter('department', val);
+      scrollToCatalog();
+    }
+
+    function changeSort(val) {
+      appState.sortBy = val;
+      appState.currentPage = 1;
+      renderCatalog();
+    }
+
+    function changePerPage(num) {
+      appState.perPage = num;
+      appState.currentPage = 1;
+      renderCatalog();
+    }
+
+    function scrollToCatalog() {
+      const el = document.getElementById('catalogMain');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 6. INSTANT LIVE SEARCH & AUTOCOMPLETE SUGGESTIONS
+    // =========================================================================
+    function handleLiveSearch(val) {
+      appState.searchQuery = val.trim();
+      appState.currentPage = 1;
+      renderCatalog();
+
+      const box = document.getElementById('searchAutocomplete');
+      if (!val.trim()) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const q = val.trim().toLowerCase();
+      const matches = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q)
+      ).slice(0, 6);
+
+      if (matches.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      box.innerHTML = matches.map(m => `
+        <button onclick="openProductDetail(${m.id}); hideAutocomplete();" class="w-full text-left px-4 py-2.5 hover:bg-gray-100 flex items-center justify-between gap-3 border-b border-gray-100 last:border-0">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-gray-900 truncate">${m.name}</p>
+            <p class="text-[11px] text-gray-500">in <span class="text-amz-teal">${m.category}</span> • ⚡ Saves ${m.timeSavedPct}% Time</p>
+          </div>
+          <span class="text-xs font-bold text-gray-900 shrink-0">${formatMoney(m.priceUSD)}</span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+
+    function hideAutocomplete() {
+      document.getElementById('searchAutocomplete').classList.add('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#mainSearchInput') && !e.target.closest('#searchAutocomplete')) {
+        hideAutocomplete();
+      }
+    });
+
+    // =========================================================================
+    // 7. AMAZON-GRADE PRODUCT DETAIL VIEW (FULL PAGE VIEW + REVIEWS + BUNDLES)
+    // =========================================================================
+    function openProductDetail(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+
+      const countryObj = getSelectedCountryObj();
+      // Pick 2 complementary items for "Frequently Bought Together"
+      const bundle1 = PRODUCTS[(productId + 36) % PRODUCTS.length];
+      const bundle2 = PRODUCTS[(productId + 112) % PRODUCTS.length];
+      const bundleTotalUSD = p.priceUSD + bundle1.priceUSD + bundle2.priceUSD;
+
+      // Related items in same category
+      const related = PRODUCTS.filter(item => item.category === p.category && item.id !== p.id).slice(0, 4);
+
+      const customReviews = appState.userReviews[p.id] || [];
+
+      const container = document.getElementById('productDetailContainer');
+      container.innerHTML = `
+        <!-- Breadcrumb Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-200 text-xs">
+          <div class="flex items-center gap-1.5 text-gray-600">
+            <button onclick="closeProductDetail()" class="font-bold text-amz-teal hover:underline">← Back to 1,000+ Equipment Results</button>
+            <span>›</span>
+            <button onclick="selectCategoryAndScroll('${p.category}')" class="hover:underline">${p.category}</button>
+            <span>›</span>
+            <span class="text-gray-900 font-semibold">${p.sku}</span>
+          </div>
+          <span class="text-amz-emerald font-bold">✓ Verified Low-Effort Farm Technology</span>
+        </div>
+
+        <!-- 3-Column Amazon Product Detail Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Column: Interactive Studio Preview -->
+          <div class="lg:col-span-4 space-y-3">
+            <div id="detailMainStage" style="background-color: ${p.bg};" class="h-80 sm:h-96 rounded-lg border border-gray-200 flex flex-col items-center justify-center p-6 relative">
+              <span class="absolute top-3 left-3 bg-amz-navy text-amz-amber text-xs font-bold px-2.5 py-1 rounded">
+                ⚡ Saves ${p.timeSavedPct}% Farm Labor Time
+              </span>
+              ${renderProductArtwork(p, 'w-52 h-52 transition-transform duration-300')}
+              <span class="mt-3 text-xs font-semibold text-gray-700 bg-white px-3 py-1 rounded-full border border-gray-200 shadow-2xs">
+                ${p.powerSource} • ${countryObj.plug} Ready
+              </span>
+            </div>
+
+            <!-- Multi-Angle Preview Thumbnails -->
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+              <div style="background-color: ${p.bg};" class="border-2 border-amz-amber rounded p-2 font-semibold text-gray-800">
+                Front Hardware
+              </div>
+              <div class="border border-gray-200 rounded p-2 bg-gray-50 text-gray-600">
+                Weight: ${p.weightKg} kg
+              </div>
+              <div class="border border-gray-200 rounded p-2 bg-gray-50 text-gray-600">
+                IP66 Weatherproof
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Column: Product Info, Time-Saved Comparison & Specs -->
+          <div class="lg:col-span-5 space-y-4">
+            <div>
+              <button onclick="selectCategoryAndScroll('${p.category}')" class="text-xs font-semibold text-amz-teal hover:underline">
+                Visit the ${p.brand} Official Store
+              </button>
+              <h1 class="text-xl sm:text-2xl font-bold text-gray-900 leading-snug mt-1">${p.name}</h1>
+              <p class="text-sm text-gray-600 mt-1">${p.subtitle}</p>
+
+              <!-- Ratings & Choice Badge -->
+              <div class="flex flex-wrap items-center gap-2 mt-2 pb-3 border-b border-gray-200 text-xs">
+                <span class="font-bold text-gray-900">${p.rating.toFixed(1)}</span>
+                ${renderStarRating(p.rating)}
+                <span class="text-amz-teal font-medium">${p.reviewCount.toLocaleString()} global farmer ratings</span>
+                <span class="bg-amz-navy text-white px-2 py-0.5 rounded-xs font-bold">AgroPrime's <span class="text-amz-amber">Choice</span></span>
+              </div>
+            </div>
+
+            <!-- Price & Savings Block -->
+            <div class="pb-3 border-b border-gray-200">
+              ${p.discountPct > 0 ? `
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl font-light text-[#CC0C39]">-${p.discountPct}%</span>
+                  <span class="text-3xl font-bold text-gray-900">${formatMoney(p.priceUSD)}</span>
+                </div>
+                <p class="text-xs text-gray-500 mt-0.5">List Price: <span class="line-through">${formatMoney(p.listPriceUSD)}</span> (You save ${formatMoney(p.listPriceUSD - p.priceUSD)})</p>
+              ` : `
+                <span class="text-3xl font-bold text-gray-900">${formatMoney(p.priceUSD)}</span>
+              `}
+              <p class="text-xs text-gray-600 mt-1">All international export & phytosanitary documents included.</p>
+            </div>
+
+            <!-- Time & Effort Comparison Card (Core Farmer Value) -->
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3.5 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amz-emerald text-sm">⚡ Time & Hard-Work Reduction Benchmark</span>
+                <span class="bg-amz-emerald text-white font-bold px-2 py-0.5 rounded">-${p.timeSavedPct}% Labor</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <div class="bg-white/80 p-2.5 rounded border border-red-100">
+                  <span class="text-[10px] uppercase font-bold text-red-700 block">Traditional Manual Method</span>
+                  <p class="text-gray-700 mt-0.5">${p.traditionalCompare}</p>
+                </div>
+                <div class="bg-white p-2.5 rounded border border-emerald-300">
+                  <span class="text-[10px] uppercase font-bold text-amz-emerald block">With ${p.brand} ${p.sku}</span>
+                  <p class="text-gray-900 font-semibold mt-0.5">${p.modernCompare}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Technical Specifications Table -->
+            <div>
+              <h3 class="font-bold text-sm text-gray-900 mb-2">Technical Equipment Specifications</h3>
+              <table class="w-full text-xs border border-gray-200 rounded overflow-hidden">
+                <tbody class="divide-y divide-gray-200">
+                  <tr class="bg-gray-50"><td class="py-2 px-3 font-semibold text-gray-700 w-40">Brand & Model</td><td class="py-2 px-3 text-gray-900">${p.brand} (${p.sku})</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold text-gray-700">Power Source</td><td class="py-2 px-3 text-gray-900">${p.powerSource}</td></tr>
+                  <tr class="bg-gray-50"><td class="py-2 px-3 font-semibold text-gray-700">Ergonomic Benefit</td><td class="py-2 px-3 text-amz-emerald font-semibold">${p.effortBadge}</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold text-gray-700">Smart Connectivity</td><td class="py-2 px-3 text-gray-900">${p.connectivity}</td></tr>
+                  <tr class="bg-gray-50"><td class="py-2 px-3 font-semibold text-gray-700">Net Shipping Weight</td><td class="py-2 px-3 text-gray-900">${p.weightKg} kg (Reinforced Export Crate)</td></tr>
+                  <tr><td class="py-2 px-3 font-semibold text-gray-700">Global Warranty</td><td class="py-2 px-3 text-gray-900">${p.warranty}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right Column: Amazon Buy Box -->
+          <div class="lg:col-span-3">
+            <div class="border border-gray-300 rounded-lg p-4 space-y-3 bg-white shadow-2xs sticky top-28">
+              <div class="text-2xl font-bold text-gray-900">${formatMoney(p.priceUSD)}</div>
+
+              <div class="text-xs space-y-1">
+                <p class="font-bold text-amz-teal">${p.isPrimeExpress ? '✓prime Global Express Air Freight' : 'International Cargo Delivery'}</p>
+                <p class="text-gray-700">Delivery to <strong>${countryObj.name}</strong> in <strong>${countryObj.transit}</strong>.</p>
+                <p class="text-gray-500">Configured with <strong>${countryObj.plug}</strong> charger.</p>
+              </div>
+
+              <p class="text-base font-bold text-amz-emerald">In Stock — Ready to Dispatch</p>
+
+              <div class="flex items-center gap-2 text-xs">
+                <label for="detailQtySelect" class="font-semibold text-gray-700">Quantity:</label>
+                <select id="detailQtySelect" class="border border-gray-300 rounded-md px-2.5 py-1.5 bg-gray-50 outline-none">
+                  <option value="1">1 Unit</option>
+                  <option value="2">2 Units</option>
+                  <option value="3">3 Units (8% Bulk Discount)</option>
+                  <option value="5">5 Units (8% Bulk Discount)</option>
+                  <option value="10">10 Units (Co-op Fleet)</option>
+                </select>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <button onclick="addToCart(${p.id}, Number(document.getElementById('detailQtySelect').value))" class="w-full amz-btn-yellow font-bold text-xs py-2.5 rounded-full shadow-2xs">
+                  Add to Cart
+                </button>
+                <button onclick="buyNowSingle(${p.id}, Number(document.getElementById('detailQtySelect').value))" class="w-full amz-btn-orange font-bold text-xs py-2.5 rounded-full shadow-2xs">
+                  Buy Now (1-Click Global)
+                </button>
+              </div>
+
+              <div class="pt-2 border-t border-gray-200 text-[11px] text-gray-600 space-y-1">
+                <div class="flex justify-between"><span>Ships from</span><span class="font-semibold text-gray-800">AgroPrime Global Hub</span></div>
+                <div class="flex justify-between"><span>Sold by</span><span class="text-amz-teal font-semibold">${p.brand} Official</span></div>
+                <div class="flex justify-between"><span>Returns</span><span class="text-amz-teal">30-Day Field Trial Guarantee</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frequently Bought Together Bundle Widget -->
+        <div class="mt-8 pt-6 border-t border-gray-200">
+          <h3 class="font-bold text-base text-gray-900 mb-3">Frequently Bought Together for Maximum Farm Automation</h3>
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="bg-white border border-gray-200 rounded p-2 text-center w-32">
+                ${renderProductArtwork(p, 'w-14 h-14 mx-auto')}
+                <p class="text-[11px] font-semibold line-clamp-1 mt-1">${p.name}</p>
+                <p class="text-xs font-bold text-gray-900">${formatMoney(p.priceUSD)}</p>
+              </div>
+              <span class="text-xl font-bold text-gray-400">+</span>
+              <div onclick="openProductDetail(${bundle1.id})" class="cursor-pointer bg-white border border-gray-200 hover:border-amz-amber rounded p-2 text-center w-32">
+                ${renderProductArtwork(bundle1, 'w-14 h-14 mx-auto')}
+                <p class="text-[11px] text-amz-teal line-clamp-1 mt-1">${bundle1.name}</p>
+                <p class="text-xs font-bold text-gray-900">${formatMoney(bundle1.priceUSD)}</p>
+              </div>
+              <span class="text-xl font-bold text-gray-400">+</span>
+              <div onclick="openProductDetail(${bundle2.id})" class="cursor-pointer bg-white border border-gray-200 hover:border-amz-amber rounded p-2 text-center w-32">
+                ${renderProductArtwork(bundle2, 'w-14 h-14 mx-auto')}
+                <p class="text-[11px] text-amz-teal line-clamp-1 mt-1">${bundle2.name}</p>
+                <p class="text-xs font-bold text-gray-900">${formatMoney(bundle2.priceUSD)}</p>
+              </div>
+            </div>
+
+            <div class="sm:ml-auto space-y-2">
+              <p class="text-xs text-gray-700">Total 3-Machine Bundle Price: <strong class="text-lg text-[#B12704]">${formatMoney(bundleTotalUSD)}</strong> <span class="text-amz-emerald font-bold">(Qualifies for 8% Bulk Discount!)</span></p>
+              <button onclick="addBundleToCart([${p.id}, ${bundle1.id}, ${bundle2.id}])" class="amz-btn-yellow font-bold text-xs px-5 py-2 rounded-full">
+                Add all 3 to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer Reviews & Submit Review Section -->
+        <div class="mt-8 pt-6 border-t border-gray-200 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-4 space-y-3">
+            <h3 class="font-bold text-base text-gray-900">Verified Global Farmer Reviews</h3>
+            <div class="flex items-center gap-2">
+              ${renderStarRating(p.rating)}
+              <span class="font-bold text-sm">${p.rating.toFixed(1)} out of 5</span>
+            </div>
+            <p class="text-xs text-gray-500">${(p.reviewCount + customReviews.length).toLocaleString()} global farm ratings</p>
+
+            <!-- Submit New Review Form -->
+            <form onsubmit="submitFarmerReview(event, ${p.id})" class="bg-gray-50 border border-gray-200 rounded-lg p-3.5 space-y-2.5 text-xs mt-4">
+              <h4 class="font-bold text-gray-900">Share Your Field Experience</h4>
+              <input required id="revAuthor" type="text" placeholder="Your Name & Country (e.g. Rahim, Bangladesh)" class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white outline-none" />
+              <select id="revStars" class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white outline-none">
+                <option value="5">★★★★★ (5/5 - Massive Time Saver)</option>
+                <option value="4">★★★★☆ (4/5 - Very Reliable)</option>
+              </select>
+              <textarea required id="revText" rows="2" placeholder="How much time or effort did this save on your farm?" class="w-full border border-gray-300 rounded px-2.5 py-1.5 bg-white outline-none"></textarea>
+              <button type="submit" class="w-full bg-white hover:bg-gray-100 border border-gray-300 font-bold py-1.5 rounded">Submit Farmer Review</button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-8 space-y-4">
+            ${customReviews.map(r => `
+              <div class="border-b border-gray-200 pb-3 text-xs space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-gray-900">${r.author}</span>
+                  <span class="text-amz-tealHover font-semibold">Verified Farm Purchase</span>
+                </div>
+                <div>${renderStarRating(r.stars)}</div>
+                <p class="text-gray-800 text-sm">${r.text}</p>
+              </div>
+            `).join('')}
+
+            <div class="border-b border-gray-200 pb-3 text-xs space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-gray-900">Carlos Mendoza • Sinaloa, Mexico</span>
+                <span class="text-amz-tealHover font-semibold">Verified Farm Purchase</span>
+              </div>
+              <div>${renderStarRating(5)} <strong class="ml-1 text-gray-900">Cut our field crew hours by more than half</strong></div>
+              <p class="text-gray-700 text-sm leading-relaxed">Arrived air-freighted in 5 days with zero customs hassle. Setup took 15 minutes and the ${p.powerSource.toLowerCase()} system runs smoothly without fatigue.</p>
+            </div>
+
+            <div class="border-b border-gray-200 pb-3 text-xs space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-gray-900">Tariqul Islam • Jessore Agro Cooperative</span>
+                <span class="text-amz-tealHover font-semibold">Verified Farm Purchase</span>
+              </div>
+              <div>${renderStarRating(5)} <strong class="ml-1 text-gray-900">Worth every cent for smallholder farmers</strong></div>
+              <p class="text-gray-700 text-sm leading-relaxed">We pooled together as 4 neighboring farms to buy this unit. It paid for itself in the very first harvest season by eliminating manual labor bottlenecks.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related Time-Saving Gear -->
+        <div class="mt-8 pt-6 border-t border-gray-200">
+          <h3 class="font-bold text-base text-gray-900 mb-3">More Labor-Saving Equipment in ${p.category}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${related.map(rel => `
+              <div onclick="openProductDetail(${rel.id})" class="cursor-pointer border border-gray-200 rounded p-3 hover:shadow-sm flex flex-col justify-between">
+                <div>
+                  <div style="background-color: ${rel.bg};" class="h-28 rounded flex items-center justify-center mb-2">
+                    ${renderProductArtwork(rel, 'w-20 h-20')}
+                  </div>
+                  <p class="text-xs font-medium text-amz-teal hover:underline line-clamp-2">${rel.name}</p>
+                  <div class="mt-1">${renderStarRating(rel.rating)}</div>
+                </div>
+                <p class="text-sm font-bold text-gray-900 mt-1.5">${formatMoney(rel.priceUSD)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('storefrontView').classList.add('hidden');
+      document.getElementById('productDetailView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeProductDetail() {
+      document.getElementById('productDetailView').classList.add('hidden');
+      document.getElementById('storefrontView').classList.remove('hidden');
+    }
+
+    function submitFarmerReview(e, productId) {
+      e.preventDefault();
+      const author = document.getElementById('revAuthor').value.trim();
+      const stars = Number(document.getElementById('revStars').value);
+      const text = document.getElementById('revText').value.trim();
+
+      if (!appState.userReviews[productId]) appState.userReviews[productId] = [];
+      appState.userReviews[productId].unshift({ author, stars, text });
+      localStorage.setItem('agro_reviews', JSON.stringify(appState.userReviews));
+      openProductDetail(productId);
+      showToast('Thank you! Your farmer review has been published.');
+    }
+
+    // =========================================================================
+    // 8. SHOPPING CART, BULK DISCOUNTS & WORLDWIDE CHECKOUT
+    // =========================================================================
+    function saveCartState() {
+      localStorage.setItem('agro_cart', JSON.stringify(appState.cart));
+    }
+
+    function addToCart(productId, qty = 1) {
+      const existing = appState.cart.find(c => c.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        appState.cart.push({ id: productId, qty });
+      }
+      saveCartState();
+      renderCartUI();
+      const prod = PRODUCTS.find(p => p.id === productId);
+      showToast(`Added ${qty}× ${prod ? prod.sku : 'Equipment'} to Cart`);
+    }
+
+    function addBundleToCart(ids) {
+      ids.forEach(id => {
+        const existing = appState.cart.find(c => c.id === id);
+        if (existing) existing.qty += 1;
+        else appState.cart.push({ id, qty: 1 });
+      });
+      saveCartState();
+      renderCartUI();
+      toggleCartDrawer(true);
+      showToast('3-Machine Automation Bundle added with 8% Bulk Discount!');
+    }
+
+    function buyNowSingle(productId, qty = 1) {
+      addToCart(productId, qty);
+      openCheckoutModal();
+    }
+
+    function updateCartItemQty(productId, delta) {
+      const idx = appState.cart.findIndex(c => c.id === productId);
+      if (idx === -1) return;
+      appState.cart[idx].qty += delta;
+      if (appState.cart[idx].qty <= 0) {
+        appState.cart.splice(idx, 1);
+      }
+      saveCartState();
+      renderCartUI();
+    }
+
+    function getCartTotals() {
+      let totalUnits = 0;
+      let subtotalUSD = 0;
+      let totalWeightKg = 0;
+
+      appState.cart.forEach(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (p) {
+          totalUnits += item.qty;
+          subtotalUSD += p.priceUSD * item.qty;
+          totalWeightKg += p.weightKg * item.qty;
+        }
+      });
+
+      const bulkDiscountUSD = totalUnits >= 3 ? subtotalUSD * 0.08 : 0;
+      const countryObj = getSelectedCountryObj();
+      const shippingUSD = totalUnits === 0 ? 0 : subtotalUSD >= 500 ? 0 : countryObj.shippingBase + totalWeightKg * 0.65;
+      const finalTotalUSD = Math.max(0, subtotalUSD - bulkDiscountUSD + shippingUSD);
+
+      return { totalUnits, subtotalUSD, bulkDiscountUSD, shippingUSD, finalTotalUSD, totalWeightKg };
+    }
+
+    function renderCartUI() {
+      const { totalUnits, subtotalUSD, bulkDiscountUSD, shippingUSD, finalTotalUSD } = getCartTotals();
+
+      document.getElementById('navCartCount').textContent = totalUnits;
+      document.getElementById('cartDrawerSub').textContent = `${totalUnits} ${totalUnits === 1 ? 'machine' : 'machines'} in cart`;
+      document.getElementById('cartCountryLabel').textContent = appState.country;
+
+      const listEl = document.getElementById('cartItemsList');
+      const footerEl = document.getElementById('cartDrawerFooter');
+      const bannerEl = document.getElementById('bulkDiscountBanner');
+
+      if (totalUnits >= 3) {
+        bannerEl.innerHTML = `🎉 <strong>8% Cooperative Bulk Discount Unlocked!</strong> You are saving ${formatMoney(bulkDiscountUSD)}.`;
+      } else {
+        bannerEl.innerHTML = `Add <strong>${3 - totalUnits} more machine(s)</strong> to unlock an automatic <strong>8% Cooperative Bulk Discount</strong>!`;
+      }
+
+      if (appState.cart.length === 0) {
+        footerEl.classList.add('hidden');
+        listEl.innerHTML = `
+          <div class="text-center py-16 px-4 space-y-2">
+            <p class="text-base font-bold text-gray-900">Your AgroPrime Cart is empty</p>
+            <p class="text-xs text-gray-500">Browse 1,000+ modern drones, solar pumps, and ergonomic tools built to cut field labor.</p>
+            <button onclick="toggleCartDrawer(false); scrollToCatalog();" class="mt-2 amz-btn-yellow font-bold text-xs px-5 py-2 rounded-full">Explore Farm Equipment</button>
+          </div>
+        `;
+        return;
+      }
+
+      footerEl.classList.remove('hidden');
+      listEl.innerHTML = appState.cart.map(item => {
+        const p = PRODUCTS.find(prod => prod.id === item.id);
+        if (!p) return '';
+        return `
+          <div class="border border-gray-200 rounded-md p-3 flex gap-3 bg-white">
+            <div onclick="toggleCartDrawer(false); openProductDetail(${p.id});" style="background-color: ${p.bg};" class="cursor-pointer w-20 h-20 rounded flex items-center justify-center shrink-0">
+              ${renderProductArtwork(p, 'w-14 h-14')}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 onclick="toggleCartDrawer(false); openProductDetail(${p.id});" class="cursor-pointer text-xs font-semibold text-gray-900 hover:text-amz-teal line-clamp-2">${p.name}</h4>
+              <p class="text-[11px] text-amz-emerald font-semibold mt-0.5">⚡ Saves ${p.timeSavedPct}% Time • ${p.powerSource}</p>
+              <p class="text-sm font-bold text-gray-900 mt-1">${formatMoney(p.priceUSD * item.qty)}</p>
+
+              <div class="flex items-center gap-2 mt-2">
+                <div class="inline-flex items-center border border-gray-300 rounded-full bg-gray-50">
+                  <button onclick="updateCartItemQty(${p.id}, -1)" class="px-2.5 py-0.5 text-xs font-bold hover:bg-gray-200 rounded-l-full">−</button>
+                  <span class="px-2 text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateCartItemQty(${p.id}, 1)" class="px-2.5 py-0.5 text-xs font-bold hover:bg-gray-200 rounded-r-full">+</button>
+                </div>
+                <button onclick="updateCartItemQty(${p.id}, -${item.qty})" class="text-[11px] text-amz-teal hover:underline">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartSubtotalVal').textContent = formatMoney(subtotalUSD);
+      const bulkRow = document.getElementById('cartBulkRow');
+      if (bulkDiscountUSD > 0) {
+        bulkRow.classList.remove('hidden');
+        document.getElementById('cartBulkVal').textContent = `-${formatMoney(bulkDiscountUSD)}`;
+      } else {
+        bulkRow.classList.add('hidden');
+      }
+
+      document.getElementById('cartShippingVal').textContent =
+        shippingUSD === 0 ? `FREE (Orders ${formatMoney(500)}+)` : formatMoney(shippingUSD);
+      document.getElementById('cartTotalVal').textContent = formatMoney(finalTotalUSD);
+    }
+
+    function openCheckoutModal() {
+      toggleCartDrawer(false);
+      const { totalUnits, finalTotalUSD } = getCartTotals();
+      if (totalUnits === 0) return;
+
+      document.getElementById('chkCountryDisplay').value = appState.country;
+      document.getElementById('checkoutCurrencyBadge').textContent = appState.currency;
+      document.getElementById('chkItemCount').textContent = `${totalUnits} Equipment Unit(s)`;
+      document.getElementById('chkFinalTotal').textContent = formatMoney(finalTotalUSD);
+
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function completeGlobalOrder(e) {
+      e.preventDefault();
+      const { totalUnits, finalTotalUSD } = getCartTotals();
+      const orderId = 'AGP-GLB-' + Math.floor(100000 + Math.random() * 900000);
+      const countryObj = getSelectedCountryObj();
+
+      const newOrder = {
+        orderId,
+        date: new Date().toLocaleDateString(),
+        country: appState.country,
+        transit: countryObj.transit,
+        units: totalUnits,
+        totalFormatted: formatMoney(finalTotalUSD),
+        status: 'Customs Cleared • Preparing Air Freight'
+      };
+
+      appState.orders.unshift(newOrder);
+      localStorage.setItem('agro_orders', JSON.stringify(appState.orders));
+
+      appState.cart = [];
+      saveCartState();
+      renderCartUI();
+
+      closeModal('checkoutModal');
+      openOrdersModal();
+      showToast(`Order ${orderId} confirmed for worldwide dispatch!`);
+    }
+
+    // =========================================================================
+    // 9. COUNTRY, CURRENCY, DRAWERS, HERO CAROUSEL & MODALS
+    // =========================================================================
+    function initCountryAndCurrencyUI() {
+      const select = document.getElementById('countryModalSelect');
+      select.innerHTML = COUNTRIES.map(c =>
+        `<option value="${c.name}" ${c.name === appState.country ? 'selected' : ''}>${c.name} (${c.transit} • ${c.plug})</option>`
+      ).join('');
+
+      document.getElementById('headerCountryName').textContent = appState.country;
+      document.getElementById('mobileCountryName').textContent = appState.country;
+      document.getElementById('currencySelector').value = appState.currency;
+      document.getElementById('mobileCurrencySelector').value = appState.currency;
+
+      // Populate All Department Drawer
+      document.getElementById('drawerDeptList').innerHTML = DEPARTMENTS.map(d => `
+        <li>
+          <button onclick="selectCategoryAndScroll('${d.name}'); toggleSidebarDrawer(false);" class="w-full text-left py-1.5 hover:text-amz-teal flex items-center justify-between">
+            <span>${d.name}</span>
+            <span class="text-gray-400">›</span>
+          </button>
+        </li>
+      `).join('');
+    }
+
+    function openCountryModal() {
+      const m = document.getElementById('countryModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function confirmCountrySelection() {
+      const chosen = document.getElementById('countryModalSelect').value;
+      appState.country = chosen;
+      localStorage.setItem('agro_country', chosen);
+      document.getElementById('headerCountryName').textContent = chosen;
+      document.getElementById('mobileCountryName').textContent = chosen;
+      closeModal('countryModal');
+      renderCatalog();
+      renderCartUI();
+      showToast(`Delivery location updated to ${chosen}`);
+    }
+
+    function changeCurrency(code) {
+      appState.currency = code;
+      localStorage.setItem('agro_currency', code);
+      document.getElementById('currencySelector').value = code;
+      document.getElementById('mobileCurrencySelector').value = code;
+      renderCatalog();
+      renderCartUI();
+      showToast(`Prices converted to ${code}`);
+    }
+
+    function openOrdersModal() {
+      const body = document.getElementById('ordersListBody');
+      if (appState.orders.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-8 space-y-2">
+            <p class="font-bold text-sm text-gray-900">No global machinery orders placed yet</p>
+            <p class="text-gray-500">Your placed orders and international airway tracking numbers will appear here.</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = appState.orders.map(o => `
+          <div class="border border-gray-200 rounded-md p-3.5 bg-gray-50 space-y-1">
+            <div class="flex justify-between font-bold text-gray-900">
+              <span>Order #${o.orderId}</span>
+              <span class="text-[#B12704]">${o.totalFormatted}</span>
+            </div>
+            <p class="text-gray-600">Date: ${o.date} • ${o.units} Machine(s) • Destination: <strong>${o.country}</strong></p>
+            <p class="text-amz-emerald font-semibold">Status: ${o.status} (${o.transit})</p>
+          </div>
+        `).join('');
+      }
+      const m = document.getElementById('ordersModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function openSellModal() {
+      const m = document.getElementById('sellModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
+      }
+    }
+
+    function toggleSidebarDrawer(open) {
+      const drawer = document.getElementById('allDeptDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('-translate-x-full'));
+      } else {
+        drawer.classList.add('-translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
+      }
+    }
+
+    function toggleMobileFilters(open) {
+      const drawer = document.getElementById('mobileFilterDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('-translate-x-full'));
+      } else {
+        drawer.classList.add('-translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
+      }
+    }
+
+    function closeAllDrawers() {
+      toggleSidebarDrawer(false);
+      toggleMobileFilters(false);
+    }
+
+    // Hero Carousel Auto & Manual Controls
+    let heroIndex = 0;
+    function showHeroSlide(idx) {
+      const slides = document.querySelectorAll('.hero-slide');
+      heroIndex = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        if (i === heroIndex) {
+          s.classList.remove('opacity-0', 'pointer-events-none');
+          s.classList.add('opacity-100');
+        } else {
+          s.classList.add('opacity-0', 'pointer-events-none');
+          s.classList.remove('opacity-100');
+        }
+      });
+    }
+    function nextHeroSlide() { showHeroSlide(heroIndex + 1); }
+    function prevHeroSlide() { showHeroSlide(heroIndex - 1); }
+    setInterval(nextHeroSlide, 6500);
+
+    // Toast Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const bar = document.getElementById('toastBar');
+      document.getElementById('toastMessage').textContent = msg;
+      bar.classList.remove('opacity-0');
+      bar.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        bar.classList.add('opacity-0');
+        bar.classList.remove('opacity-100');
+      }, 2600);
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      initCountryAndCurrencyUI();
+      renderCatalog();
+      renderCartUI();
+    });
+  </script>
+</body>
+</html>
